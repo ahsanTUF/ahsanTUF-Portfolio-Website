@@ -1,0 +1,130 @@
+@use '../../styles/variables' as *;
+
+.menuContainer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh; // Full Height
+    width: $menu-width; // Drawer Width
+    background: rgba($bg-dark-grey, 0.98); // Solid background
+    border-right: 2px solid $acid-green;
+    box-shadow: 10px 0 30px rgba(0, 0, 0, 0.8);
+    z-index: 9000; // High but maybe below Header (if Header is 10000)? Or user wants it "OUTWARDS" meaning top. Let's stick to High.
+    // User said "Just below the top bar". If Top Bar is fixed at top, this should have top: 80px?
+    // But lines 4-8 say top: 0; height: 100vh.
+    // If it needs to be "Just below top bar", we need padding-top or top offset.
+    // Let's assume standard behavior first, but fix the TEXTURE.
+
+    // Scanline texture overlay (RESTORED)
+    &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: repeating-linear-gradient(0deg,
+                transparent,
+                transparent 2px,
+                rgba($acid-green, 0.05) 3px,
+                rgba($acid-green, 0.05) 4px);
+        pointer-events: none;
+    }
+
+    // Smooth transition
+    transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+    // When closed, fully retract off-screen
+    transform: translateX(-100%);
+
+    &.open {
+        transform: translateX(0);
+    }
+}
+
+.menuList {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    padding-top: 120px; // Clear the fixed header (105px + buffer)
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.link {
+    font-family: $font-display;
+    color: $text-main;
+    text-decoration: none;
+    font-size: 2.5rem; // Large, bold typography
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    line-height: 1;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: block; // Hit area
+
+    &:hover,
+    &.active {
+        color: $acid-green;
+        padding-left: 10px; // Shift right on hover
+        text-shadow: 4px 4px 0px black;
+    }
+}
+
+// Sub-Menu (The Folder)
+.subMenu {
+    list-style: none;
+    margin-top: 15px;
+    padding-left: 30px; // Space for the tree branches
+    border-left: 2px solid rgba($acid-green, 0.3); // Vertical Trunk
+    overflow: hidden;
+
+    li {
+        margin-bottom: 15px;
+        position: relative;
+
+        // Horizontal Branch
+        &::before {
+            content: '';
+            position: absolute;
+            left: -30px; // Reach back to the trunk
+            top: 15px; // Align with text center approx
+            width: 25px;
+            height: 2px;
+            background: rgba($acid-green, 0.3);
+        }
+
+        a {
+            font-family: $font-subheading;
+            font-size: 1.6rem;
+            color: $text-dim;
+            text-decoration: none;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+            // Hover indicator icon
+            &::before {
+                content: '>';
+                color: $volcanic-orange;
+                font-size: 0.8em;
+                opacity: 0;
+                transform: translateX(-10px);
+                transition: all 0.2s;
+            }
+
+            &:hover {
+                color: $text-main;
+                background: rgba($acid-green, 0.1);
+                padding-left: 5px; // Small nudge
+
+                &::before {
+                    opacity: 1;
+                    transform: translateX(0);
+                }
+            }
+        }
+    }
+}

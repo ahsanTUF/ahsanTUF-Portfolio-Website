@@ -1,0 +1,44 @@
+@use './styles/variables' as *;
+
+.appContainer {
+    min-height: 100vh;
+    position: relative;
+    background-image:
+        radial-gradient(circle at 50% 50%, rgba($volcanic-orange, 0.05) 0%, transparent 60%),
+        linear-gradient(to bottom, #000 0%, transparent 100%);
+    overflow-x: hidden; // Prevent accidental side scroll during transitions
+}
+
+.mainContent {
+    padding-top: $content-top-offset; // Use config
+    // "Safe Squish" Logic:
+    // 1. We start with 0 margin.
+    // 2. When .contentShift is active, we add left margin.
+    // 3. The `width` remains `auto` (default block behavior), so it naturally shrinks.
+    margin-left: 0;
+    margin-right: 0; // Ensure full width usage initially
+
+    // Smooth Transition for the "Squish"
+    transition: margin-left 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    will-change: margin-left;
+
+    // Fluid Layout
+    display: block;
+    width: auto;
+    box-sizing: border-box;
+    padding-left: 2rem;
+    padding-right: 2rem;
+
+    &.contentShift {
+        margin-left: $menu-width;
+        // The width automatically reduces by $menu-width because it's 'auto'
+        // This causes the text to reflow ("Squish").
+    }
+}
+
+.heroSection {
+    min-height: 80vh;
+    position: relative;
+    // Ensure it contains floats
+    display: flow-root;
+}

@@ -1,0 +1,153 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.contactSection {
+    @include section-base;
+    background: $bg-dark-grey;
+    color: $text-main;
+    border-top: 5px solid $acid-green; // Bold separator
+
+    // "Signal" Background
+    &::before {
+        content: '';
+        @include absolute-cover;
+        background-image: radial-gradient(#333 1px, transparent 1px);
+        background-size: 20px 20px;
+        opacity: 0.3;
+    }
+}
+
+.titleWrapper {
+    text-align: center;
+    margin-bottom: 80px;
+}
+
+.sectionTitle {
+    // Manual 3D text because it needs specific colors from variables
+    font-family: $font-display;
+    font-size: 6rem;
+    color: $acid-green;
+    // Shadow adjusted for contrast
+    text-shadow:
+        2px 2px 0px #1a3300, // Manual dark green
+        4px 4px 0px $bg-black;
+    margin: 0;
+
+    @media (max-width: 768px) {
+        font-size: 3.5rem;
+    }
+}
+
+.formContainer {
+    max-width: 800px;
+    margin: 0 auto;
+    background: rgba($bg-black, 0.9);
+    padding: 40px;
+    border: 1px solid $acid-green;
+    box-shadow: 10px 10px 0px rgba(0, 0, 0, 0.5);
+    position: relative;
+
+    @media (max-width: 768px) {
+        padding: 20px;
+        margin: 0 20px;
+    }
+
+    &::after {
+        content: 'SECURE_TRANSMISSION // v2.0';
+        position: absolute;
+        bottom: -25px;
+        right: 0;
+        font-family: $font-code;
+        color: $text-dim;
+        font-size: 0.9rem;
+    }
+}
+
+.inputGroup {
+    margin-bottom: 30px;
+    position: relative;
+
+    label {
+        font-family: $font-code;
+        color: $volcanic-orange;
+        display: block;
+        margin-bottom: 10px;
+        font-size: 1.1rem;
+    }
+
+    input,
+    textarea {
+        width: 100%;
+        background: transparent;
+        border: none;
+        border-bottom: 2px solid $text-dim;
+        color: $text-main;
+        font-family: $font-body;
+        font-size: 1.5rem;
+        padding: 10px 0;
+        transition: all 0.3s;
+
+        &:focus {
+            outline: none;
+            border-bottom-color: $acid-green;
+            background: rgba($acid-green, 0.05);
+            padding-left: 10px;
+        }
+
+        &::placeholder {
+            color: rgba($text-dim, 0.4);
+            font-style: italic;
+        }
+    }
+
+    textarea {
+        resize: vertical;
+        min-height: 150px;
+    }
+}
+
+.submitBtn {
+    background: $acid-green;
+    color: $bg-black;
+    font-family: $font-button; // Use configured font
+    font-size: $btn-font-size; // Use configured size
+    border: none;
+    padding: 15px 40px;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: all 0.2s;
+    width: 100%;
+    margin-top: 20px;
+    letter-spacing: 2px;
+    clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+
+    &:hover {
+        background: #fff;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba($acid-green, 0.4);
+    }
+
+    &:active {
+        transform: translateY(1px);
+    }
+}
+
+.socialLinks {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 80px;
+
+    a {
+        font-family: $font-graffiti;
+        font-size: 2rem;
+        color: $text-dim;
+        text-decoration: none;
+        transition: color 0.3s;
+
+        &:hover {
+            color: $hot-pink;
+            text-shadow: 0 0 10px rgba($hot-pink, 0.5);
+        }
+    }
+}

@@ -1,0 +1,34 @@
+@use '../../styles/variables' as *;
+
+.spacer {
+    float: right;
+    width: $npc-hitbox-width;
+
+    // STICKY WRAPPING LOGIC
+    // This makes the spacer "stick" to the screen, acting like the fixed NPC.
+    position: sticky;
+    top: 0;
+    height: 100vh; // Full viewport height to ensure coverage
+
+    // The Organic Shape (Defined in variables.scss)
+    shape-outside: $npc-shape-polygon;
+    clip-path: $npc-shape-polygon;
+
+    // Positioning tweaks
+    // LOCK TO VIEWPORT RIGHT EDGE
+    // This calculation pulls the float out of the centered container 
+    // and pins it to the actual screen edge where the NPC lives.
+    margin-right: calc((100vw - 100%) / -2);
+
+    margin-left: 20px; // Buffer zone for text
+
+    // Debug Construction
+    background: rgba($acid-green, 0.2);
+    opacity: 0.3; // Visible for Verification
+    pointer-events: none;
+    z-index: 20; // Ensure it sits above background but below NPC
+
+    @media (max-width: 1024px) {
+        display: none; // Disable on mobile
+    }
+}

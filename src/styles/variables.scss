@@ -1,0 +1,101 @@
+// ==========================================
+//   SYSTEM PALETTE (DEFINITIONS)
+// ==========================================
+
+$acid-green: #b0d227;
+$volcanic-orange: #42eb6d;
+$graffiti-teal: #4cd0d9;
+$hot-pink: #b71e51;
+
+$bg-black: #050505;
+$bg-dark-grey: #121212;
+$bg-asphalt: #313232;
+
+// ==========================================
+//   USER CONFIGURATION CENTER
+//   (Edit these values to change the site)
+// ==========================================
+
+// [FONTS]
+// Options: 'Thats Font', 'Adore Cats', 'Chinese Rocks', 'VT323', 'Rajdhani', 'Rubik Glitch'
+$config-hero-font: 'Rubik Glitch', sans-serif; // Main Titles
+$config-subheading-font: 'Chinese Rocks', sans-serif; // Subheaders / Links
+$config-graffiti-font: 'VT323', cursive; // "I also like..." / Decors
+$config-body-font: 'Rajdhani', sans-serif; // Paragraphs
+$config-code-font: 'VT323', monospace; // Terminal Code
+$config-button-font: 'Thats Font', sans-serif; // Buttons
+
+// [SIZES & COLORS]
+$hero-font-size: 5rem;
+$hero-text-color: #ffffff;
+$hero-shadow-color-1: #000000; // Shadow for "REASON"
+$hero-shadow-color-2: $acid-green; // Shadow for "TO EXIST"
+
+$tag-font-size: 1.2rem;
+$tag-text-color: #000000;
+//$tag-bg-color:   $graffiti-teal; // Use palette directly if needed
+
+$shadow-teal-deep: #0b474b; // Manual dark teal for About section
+
+$btn-font-size: 1.5rem;
+
+$text-main: #ff8164; // Primary Text
+$text-dim: #c0c28e; // Secondary/Muted Text
+
+
+// ==========================================
+//   LAYOUT CONFIGURATION (TWEAK HERE)
+// ==========================================
+// Header clearance
+$header-height: 105px;
+$content-top-offset: 0px; // Reset to 0 (App container handles padding)
+$menu-width: 350px; // Width of the side navigation
+
+// Scroll Offset (Controls how much the link scrolls down to avoid hiding behind header)
+$scroll-offset: 120px;
+
+// Home Section Text
+$home-max-text-width: 100ch; // Width of the manifesto text (Higher = wider)
+$home-text-gap: 20px; // Gap between paragraphs
+
+// NPC Positioning
+$npc-right-pos: -10rem; // Controls NPC horizontal position
+
+// ==========================================
+//   PORTFOLIO CONFIGURATION (TWEAK HERE)
+// ==========================================
+// Main "PORTFOLIO" Header
+$portfolio-header-color: #ffffff;
+$portfolio-header-size: 6rem;
+$portfolio-header-shadow: $acid-green;
+
+// Category Headers ("3D ART", "VFX")
+$portfolio-category-color: #ffffff;
+$portfolio-category-shadow: #000000;
+$portfolio-category-size: 4rem;
+
+// Glitch Layers (The "Ghost" text colors) -- RGB Split Effect
+$portfolio-glitch-1: #4dd9db; // Cyan
+$portfolio-glitch-2: #ff24da; // Magenta
+
+// Glitch Separation (Distance)
+$glitch-offset-1: 3px;
+$glitch-offset-2: -3px;
+
+// Portfolio Card Scaling
+$card-scale-factor: 0.8; // 30% smaller (1.0 = Original size)
+//   SYSTEM MAPPINGS (Do not edit below)
+// ==========================================
+
+// Typography Maps
+$font-display: $config-hero-font;
+$font-subheading: $config-subheading-font;
+$font-graffiti: $config-graffiti-font;
+$font-body: $config-body-font;
+$font-code: $config-code-font;
+$font-button: $config-button-font;
+
+// Glitch Animation Mixin
+@mixin hover-glitch {
+    animation: glitch-anim 0.3s cubic-bezier(.25, .46, .45, .94) both infinite;
+}

@@ -1,0 +1,165 @@
+@use '../../styles/variables' as *;
+
+.homeSection {
+    min-height: 100vh;
+    // display: flex; // REMOVED: Flexbox creates a BFC which BLOCKS shape-outside wrapping text.
+    // align-items: center; 
+
+    // We want standard Flow layout so text wraps around the float
+    display: block;
+
+    // Adjusted padding for better fit on standard screens
+    padding-left: 0; // Let the global app padding handle it
+    padding-right: 0; // Removing right padding so Spacer hits the edge
+    position: relative;
+    z-index: 10;
+
+    // Ensure content gets centered vertically if needed, usage of padding-top is preferred
+    padding-top: 15vh;
+}
+
+@media (max-width: 1024px) {
+    .homeSection {
+        padding-left: 100px;
+        padding-right: 50px;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        padding-top: 100px;
+    }
+}
+
+@media (max-width: 768px) {
+    .homeSection {
+        padding-left: 30px;
+        padding-right: 30px;
+        padding-top: 150px; // Clear fixed header
+    }
+}
+
+.contentWrapper {
+    max-width: 1400px; // Allow fuller width
+    width: 100%;
+    position: relative;
+    padding-top: $content-top-offset; // PUSH DOWN to clear header (was margin-top: -100px)
+
+    // Background Graffiti Splat
+    &::before {
+        content: '';
+        position: absolute;
+        top: 0; // Align with wrapper
+        left: -10%;
+        width: 130%;
+        height: 130%;
+        background: radial-gradient(circle at center,
+                rgba($bg-dark-grey, 0.9) 0%,
+                transparent 70%);
+        z-index: -1;
+        filter: blur(40px);
+    }
+}
+
+.titleWrapper {
+    margin-bottom: 30px; // Condense vertical space
+    position: relative;
+    white-space: nowrap; // Force single line behavior container-side
+
+    @media (max-width: 1024px) {
+        white-space: normal;
+        text-align: left;
+    }
+
+    .mainTitle {
+        font-family: $font-display;
+        font-size: $hero-font-size; // Use configured size
+        color: $hero-text-color;
+
+        @media (max-width: 1200px) {
+            font-size: calc($hero-font-size * 0.7);
+        }
+
+        @media (max-width: 768px) {
+            font-size: calc($hero-font-size * 0.5);
+        }
+
+        line-height: 0.8;
+        text-transform: uppercase;
+        display: inline-block; // Single Line
+        letter-spacing: 3px;
+        margin: 0;
+        margin-right: 30px; // Space between REASON and TO EXIST
+        padding: 0;
+
+        // Remove 3D Text Shadow for "That's Font" as requested (it has built-in 3D)
+        // Only keep a subtle drop shadow for readability against background
+        text-shadow: 4px 4px 0px $hero-shadow-color-1;
+
+        // Part 2: "TO EXIST"
+        &:nth-child(2) {
+            margin: 0; // Reset margin
+            color: $acid-green;
+            position: relative;
+
+            // Minimal shadow for contrast, no clashing colors
+            text-shadow: 4px 4px 0px $hero-shadow-color-2;
+        }
+    }
+}
+
+// "Manifesto" Text Block
+// This applies the "Dynamic Condense" logic relative to NPC
+.manifesto {
+    font-family: $font-body;
+    font-size: 1.4rem;
+    color: $text-main;
+    line-height: 1.6;
+    font-weight: 500;
+
+    // Positioning
+    border-left: 4px solid $volcanic-orange;
+    padding-left: 25px;
+    margin-top: $home-text-gap; // Use config
+
+    // Dynamic Width: Allows text to flow "over" NPC's feet if NPC is far right
+    max-width: $home-max-text-width; // Use config (Wider)
+
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0.8) 0%, transparent 100%);
+    padding-top: 15px;
+    padding-bottom: 15px;
+
+    p {
+        margin-bottom: $home-text-gap;
+    }
+
+    .latin {
+        opacity: 0.7;
+        font-style: italic;
+        color: $text-dim;
+        font-size: 1.2rem;
+        line-height: 1.0;
+        display: block; // Ensure it behaves as a block
+        margin-top: 10px;
+    }
+}
+
+// Fixed Graffiti Tag Clipping
+.graffitiTag {
+    margin-top: 10px; // Reduced from 25px to fix the 'gap'
+    font-family: $font-graffiti;
+    font-size: $tag-font-size; // Use configured size
+    color: $tag-text-color;
+    transform: rotate(-2deg);
+    display: inline-block;
+
+    // Increased padding to prevent clip-path from cutting text
+    padding: 10px 25px;
+
+    background: $graffiti-teal;
+    border: 2px solid #fff;
+    box-shadow: 4px 4px 0px rgba(0, 0, 0, 0.8);
+
+    // Relaxed clip-path (less aggressive cut)
+    clip-path: polygon(0% 0%, 100% 2%, 98% 100%, 2% 95%);
+
+    white-space: nowrap; // Ensure it stays on one line
+}

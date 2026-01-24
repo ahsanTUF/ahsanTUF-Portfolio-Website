@@ -1,0 +1,11 @@
+import React from 'react';
+
+const GlitchText = ({ text, as: Tag = 'span', className = '' }) => {
+    return (
+        <Tag className={`glitch-text ${className}`} data-text={text}>
+            {text}
+        </Tag>
+    );
+};
+
+export default GlitchText;

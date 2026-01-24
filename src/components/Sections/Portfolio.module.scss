@@ -1,0 +1,145 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.portfolioSection {
+    @include section-base;
+    background: $bg-dark-grey;
+    color: $text-main;
+    border-top: 2px solid $acid-green;
+
+    // "Confidential" background stamp
+    &::before {
+        content: 'CONFIDENTIAL';
+        position: absolute;
+        top: 20%;
+        right: 10%;
+        font-family: $font-display;
+        font-size: 10rem;
+        color: rgba($bg-black, 0.4);
+        transform: rotate(-15deg);
+        z-index: 0;
+        pointer-events: none;
+    }
+}
+
+.divider {
+    border-bottom: 2px dashed rgba($text-dim, 0.3);
+    margin-bottom: 60px;
+    padding-bottom: 10px;
+
+    span {
+        font-family: $font-body;
+        color: $acid-green;
+        font-size: 1.2rem;
+        background: $bg-dark-grey;
+        padding-right: 20px;
+    }
+}
+
+.category {
+    margin-bottom: 100px;
+    position: relative;
+    z-index: 1;
+
+    // Category "File Folder" tab look
+    &::before {
+        content: '';
+        position: absolute;
+        top: -40px;
+        left: 0;
+        width: 200px;
+        height: 40px;
+        background: linear-gradient(180deg, rgba($acid-green, 0.1) 0%, transparent 100%);
+        border-top: 2px solid $acid-green;
+        border-right: 2px solid $acid-green;
+        border-left: 2px solid $acid-green;
+        border-radius: 10px 10px 0 0;
+        z-index: -1;
+    }
+}
+
+.mainHeader {
+    margin-bottom: 80px;
+    position: relative;
+    padding-left: 20px;
+
+    .mainTitle {
+        font-family: $font-display;
+        font-size: $portfolio-header-size; // Config
+        color: $portfolio-header-color; // Config
+        line-height: 0.8;
+        letter-spacing: 5px;
+        text-shadow: 5px 5px 0px $portfolio-header-shadow; // Config
+        text-transform: uppercase;
+    }
+}
+
+.categoryTitle {
+    font-family: $font-display;
+    font-size: $portfolio-category-size; // Config
+    color: $portfolio-category-color; // Config (White)
+    margin-bottom: 30px;
+
+    // High Contrast 3D Shadow (Solid Black)
+    text-shadow: 4px 4px 0px $portfolio-category-shadow; // Config
+
+    padding-left: 20px;
+    border-left: 5px solid $acid-green;
+    position: relative;
+    z-index: 2; // Sit above any decorative elements
+
+    // Chromatic Aberration Application
+    --glitch-c1: #{$portfolio-glitch-1};
+    --glitch-c2: #{$portfolio-glitch-2};
+
+    @media (max-width: 768px) {
+        font-size: calc($portfolio-category-size * 0.6);
+    }
+}
+
+.grid {
+    // OPTIMIZATION: Use Flexbox instead of Grid for smoother resize animation
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    justify-content: flex-start; // or center
+
+    // Performance Optimization for Layout Shift
+    will-change: width, transform;
+}
+
+.card {
+    // Flex Item Sizing (Scaled)
+    // Original: 280px * 0.7 ~= 196px
+    flex: 1 1 calc(280px * #{$card-scale-factor});
+    max-width: calc(400px * #{$card-scale-factor}); // Cap width
+    min-width: calc(250px * #{$card-scale-factor}); // Ensure they don't get too small
+    height: calc(250px * #{$card-scale-factor}); // Scaled Height
+
+    background: rgba($bg-black, 0.5);
+    border: 1px solid rgba($text-dim, 0.2);
+    @include flex-center;
+    font-family: $font-body;
+    font-size: 1.5rem;
+    color: $text-dim;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+
+    &:hover {
+        border-color: $acid-green;
+        color: $acid-green;
+        box-shadow: 5px 5px 0px rgba($acid-green, 0.2);
+
+        &::after {
+            content: '';
+            @include absolute-cover;
+            background: repeating-linear-gradient(45deg,
+                    transparent,
+                    transparent 10px,
+                    rgba($acid-green, 0.05) 10px,
+                    rgba($acid-green, 0.05) 20px);
+        }
+    }
+}

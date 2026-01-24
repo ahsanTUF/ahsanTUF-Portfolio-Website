@@ -1,0 +1,139 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.aboutSection {
+    @include section-base;
+    background: $bg-black; // distinct from Portfolio's dark grey
+    color: $text-main;
+
+    // Background Grid
+    background-image:
+        linear-gradient(rgba($graffiti-teal, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba($graffiti-teal, 0.05) 1px, transparent 1px);
+    background-size: 50px 50px;
+}
+
+.titleWrapper {
+    margin-bottom: 60px;
+    border-bottom: 4px solid $volcanic-orange;
+    display: inline-block;
+    padding-right: 50px;
+}
+
+.sectionTitle {
+    @include text-3d-base(5rem, #fff, $shadow-teal-deep);
+}
+
+.contentContainer {
+    display: flex;
+    gap: 80px;
+    align-items: flex-start;
+    max-width: 1400px;
+    margin: 0 auto;
+
+    @media (max-width: 1024px) {
+        flex-direction: column;
+        gap: 40px;
+    }
+}
+
+// "Stats" / Image side
+.statsColumn {
+    flex: 1;
+    position: relative;
+    border: 2px solid $text-dim;
+    padding: 20px;
+    background: rgba($bg-dark-grey, 0.8);
+
+    &::before {
+        content: '[CHARACTER_STATS]';
+        position: absolute;
+        top: -15px;
+        left: 20px;
+        background: $bg-black;
+        color: $text-dim;
+        font-family: $font-body;
+        padding: 0 10px;
+        font-weight: bold;
+    }
+}
+
+.profileImagePlaceholder {
+    width: 100%;
+    height: 400px;
+    background: #1a1a1a;
+    @include flex-center;
+    border: 1px dashed $acid-green;
+    color: $acid-green;
+    font-family: $font-code;
+    margin-bottom: 20px;
+    position: relative;
+
+    &::after {
+        content: '';
+        @include absolute-cover;
+        background: repeating-linear-gradient(0deg,
+                transparent,
+                transparent 1px,
+                rgba(0, 255, 0, 0.1) 3px);
+        pointer-events: none;
+    }
+}
+
+.statRow {
+    display: flex;
+    justify-content: space-between;
+    font-family: $font-code;
+    color: $text-dim;
+    margin-bottom: 10px;
+    border-bottom: 1px dotted rgba($text-dim, 0.3);
+    padding-bottom: 5px;
+
+    span:nth-child(2) {
+        color: $volcanic-orange;
+        font-weight: bold;
+    }
+}
+
+// Text content side
+.bioColumn {
+    flex: 2;
+}
+
+.bioText {
+    font-family: $font-body;
+    font-size: 1.4rem;
+    line-height: 1.6;
+    color: $text-main;
+    margin-bottom: 30px;
+
+    b {
+        color: $acid-green;
+    }
+}
+
+.skillCloud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 40px;
+}
+
+.skillTag {
+    font-family: $font-graffiti;
+    font-size: 1.5rem;
+    padding: 5px 15px;
+    border: 2px solid $graffiti-teal;
+    color: $graffiti-teal;
+    background: rgba($bg-black, 0.5);
+    border-radius: 0; // Square edges
+    transition: all 0.2s;
+    cursor: default;
+
+    &:hover {
+        background: $graffiti-teal;
+        color: $bg-black;
+        transform: translateY(-5px);
+        box-shadow: 5px 5px 0px $volcanic-orange;
+    }
+}
