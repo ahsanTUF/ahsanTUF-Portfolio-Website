@@ -14,6 +14,8 @@
         background-image: radial-gradient(#333 1px, transparent 1px);
         background-size: 20px 20px;
         opacity: 0.3;
+        pointer-events: none; // FIX: Allow clicks to pass through to content
+        z-index: 0;
     }
 }
 
@@ -141,13 +143,25 @@
     justify-content: center;
     gap: 40px;
     margin-top: 80px;
+    margin-top: 80px;
+    position: relative;
+    z-index: 100; // FIX: Aggressive Z-Index to beat everything
+    pointer-events: auto;
+
+
 
     a {
         font-family: $social-links-font;
         font-size: $social-links-size;
         color: $social-links-color;
+        color: $social-links-color;
         text-decoration: none;
         transition: color 0.3s;
+        display: inline-block; // FIX: Ensure hit area
+        position: relative;
+        z-index: 101;
+        cursor: none !important; // Force custom cursor
+
 
         &:hover {
             color: $social-links-hover;

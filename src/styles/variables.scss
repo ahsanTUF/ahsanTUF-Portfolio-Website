@@ -101,8 +101,8 @@ $card-scale-factor: 0.8; // 30% smaller (1.0 = Original size)
 // ==========================================
 $glitch-color-1: #4dd9db; // Cyan (The "Ghost" Left)
 $glitch-color-2: #ff24da; // Magenta (The "Ghost" Right)
-$glitch-dist-1: 3px; // Distance of Cyan shift
-$glitch-dist-2: -3px; // Distance of Magenta shift
+$glitch-dist-1: var(--glitch-amount, 3px);
+$glitch-dist-2: calc(var(--glitch-amount, 3px) * -1);
 
 // ==========================================
 //   MASTER CONTROL DASHBOARD (THE HIERARCHY)
@@ -210,6 +210,25 @@ $font-code: $config-code-font;
 $font-button: $font-nav; // Was $config-button-font
 
 // Glitch Animation Mixin
+// Glitch Animation Mixin
 @mixin hover-glitch {
     animation: glitch-anim 0.3s cubic-bezier(.25, .46, .45, .94) both infinite;
+}
+
+// --- 12. CUSTOM CURSOR ---
+$cursor-size: 20px;
+$cursor-color: $graffiti-teal;
+$cursor-mix-blend: difference;
+$cursor-hover-scale: 2.0;
+$cursor-click-scale: 0.8;
+
+// Liquid Distortion Mixin
+@mixin liquid-melt-hover {
+    transition: filter 0.3s ease;
+
+    @media (min-width: 768px) {
+        &:hover {
+            filter: url(#liquid-melt);
+        }
+    }
 }

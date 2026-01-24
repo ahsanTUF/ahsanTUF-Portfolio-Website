@@ -1,0 +1,69 @@
+@use '../../styles/variables' as *;
+
+.cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+    pointer-events: none;
+    z-index: 999999;
+    mix-blend-mode: exclusion;
+    will-change: transform; // Optimize: Promote to layer for smoother motion
+
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    &.hidden {
+        opacity: 0;
+    }
+}
+
+.cursorInner {
+    // A simple, clean ring. No crosshairs.
+    width: 15px;
+    height: 15px;
+    aspect-ratio: 1 / 1; // FORCE SQUARE
+    border: 2px solid $graffiti-teal;
+
+    border-radius: 50%;
+    // transform: translate(-50%, -50%); // REMOVED: Flexbox parent already centers this!
+    transition: width 0.2s ease-out, height 0.2s ease-out, background-color 0.2s ease-out;
+
+    // Center dot (Minimal)
+    &::after {
+        content: '';
+        position: absolute;
+        width: 4px;
+        height: 4px;
+        background-color: $graffiti-teal;
+        border-radius: 50%;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%); // Keep this for the pseudo-element (dot)
+    }
+
+    // Hover State -> Simple Expansion
+    .cursor.hovered & {
+        width: 40px;
+        height: 40px;
+        background-color: rgba($graffiti-teal, 0.15); // Subtle fill
+        border-color: transparent; // Eliminate border for a "soft" feel
+        mix-blend-mode: difference;
+    }
+
+    // Click State
+    .cursor.clicked & {
+        transform: scale(0.8); // Removed translate
+        background-color: rgba($graffiti-teal, 0.5);
+    }
+}
+
+@media (max-width: 768px) {
+    .cursor {
+        display: none !important;
+    }
+}

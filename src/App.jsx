@@ -7,6 +7,8 @@ import About from './components/Sections/About';
 import Contact from './components/Sections/Contact';
 import TextureOverlay from './components/Visuals/TextureOverlay';
 import NPC from './components/Visuals/NPC';
+import CustomCursor from './components/Visuals/CustomCursor';
+import LiquidFilters from './components/Visuals/LiquidFilters';
 import styles from './App.module.scss';
 
 function App() {
@@ -22,6 +24,8 @@ function App() {
   return (
     <div className={styles.appContainer}>
       <TextureOverlay />
+      <LiquidFilters />
+      <CustomCursor />
 
 
       <Header toggleMenu={toggleMenu} isMenuOpen={isMenuOpen} />

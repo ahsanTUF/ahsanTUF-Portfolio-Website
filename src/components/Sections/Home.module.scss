@@ -64,6 +64,11 @@
     position: relative;
     white-space: nowrap; // Force single line behavior container-side
 
+    // UNIFIED LIQUID DISTORTION
+    // Applying to the wrapper ensures the whole block melts together
+    @include liquid-melt-hover;
+
+
     @media (max-width: 1024px) {
         white-space: normal;
         text-align: left;
@@ -103,6 +108,9 @@
 
             // Minimal shadow for contrast, no clashing colors
             text-shadow: $text-3d-depth-desktop $text-3d-depth-desktop 0px $hero-shadow-color-2;
+
+            // LIQUID DISTORTION (Dynamic)
+            @include liquid-melt-hover;
         }
     }
 }
@@ -115,6 +123,10 @@
     color: $manifesto-color;
     line-height: $manifesto-line-height;
     font-weight: 500;
+
+    // Melting Effect REMOVED
+
+
 
     // Positioning
     border-left: 4px solid $volcanic-orange;
