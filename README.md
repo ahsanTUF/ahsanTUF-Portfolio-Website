@@ -1,16 +1,41 @@
-# React + Vite
+# Ahsan's Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A high-performance, interactive portfolio website built with modern web technologies. This project emphasizes smooth animations, "game-dev" style component isolation, and a distinct aesthetic.
 
-Currently, two official plugins are available:
+## 🚀 Live Demo
+**[ahsantuf-portfolio.vercel.app](https://ahsantuf-portfolio.vercel.app)**
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 🛠 Tech Stack
+*   **Framework**: React (Vite)
+*   **Styling**: SCSS (Modules + Global)
+*   **Icons**: React Icons
+*   **Animations**: CSS Transitions & Keyframes (Optimized)
 
-## React Compiler
+## ✨ Key Features
+*   **Performance-First Architecture**: Implements a "Pause Protocol" (LOD Scaling) to ensure 60fps animations during heavy layout shifts.
+*   **Modular Design**: Components are isolated with CSS Modules to prevent style leakage.
+*   **Interactive UI**: Custom menu transitions and responsive layout.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 💻 Local Development
 
-## Expanding the ESLint configuration
+1.  **Clone the repository** (if you haven't already):
+    ```bash
+    git clone https://github.com/YOUR_USERNAME/portfolio-website.git
+    cd portfolio-website
+    ```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+2.  **Install dependencies**:
+    ```bash
+    npm install
+    ```
+
+3.  **Run the development server**:
+    ```bash
+    npm run dev
+    ```
+
+## 📦 Deployment
+This project is automatically deployed via **Vercel** whenever changes are pushed to the `main` branch on GitHub.
+
+## 📄 License
+[MIT](LICENSE)
