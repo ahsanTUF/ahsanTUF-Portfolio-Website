@@ -6,6 +6,11 @@
     left: 0;
     height: 100vh; // Full Height
     width: $menu-width; // Drawer Width
+
+    @media (max-width: 768px) {
+        width: 100%;
+    }
+
     background: rgba($bg-dark-grey, 0.98); // Solid background
     border-right: 2px solid $acid-green;
     box-shadow: 10px 0 30px rgba(0, 0, 0, 0.8);
@@ -53,10 +58,10 @@
 }
 
 .link {
-    font-family: $font-display;
-    color: $text-main;
+    font-family: $nav-font;
+    color: $nav-color;
     text-decoration: none;
-    font-size: 2.5rem; // Large, bold typography
+    font-size: $nav-size-desktop;
     text-transform: uppercase;
     letter-spacing: 2px;
     line-height: 1;
@@ -96,7 +101,7 @@
         }
 
         a {
-            font-family: $font-subheading;
+            font-family: $font-body; // Rajdhani (Readable)
             font-size: 1.6rem;
             color: $text-dim;
             text-decoration: none;

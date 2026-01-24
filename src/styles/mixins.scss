@@ -24,11 +24,11 @@
     margin: 0;
     line-height: 1;
     text-transform: uppercase;
-    text-shadow: 4px 4px 0px $shadow-color;
+    text-shadow: $text-3d-depth-desktop $text-3d-depth-desktop 0px $shadow-color;
 
     @media (max-width: 768px) {
-        font-size: calc($font-size * 0.6);
-        text-shadow: 2px 2px 0px $shadow-color;
+        font-size: calc($font-size * #{$mobile-scale-factor});
+        text-shadow: $text-3d-depth-mobile $text-3d-depth-mobile 0px $shadow-color;
     }
 }
 

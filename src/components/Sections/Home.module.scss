@@ -80,6 +80,7 @@
 
         @media (max-width: 768px) {
             font-size: calc($hero-font-size * 0.5);
+            text-shadow: $text-3d-depth-mobile $text-3d-depth-mobile 0px $hero-shadow-color-1;
         }
 
         line-height: 0.8;
@@ -92,7 +93,7 @@
 
         // Remove 3D Text Shadow for "That's Font" as requested (it has built-in 3D)
         // Only keep a subtle drop shadow for readability against background
-        text-shadow: 4px 4px 0px $hero-shadow-color-1;
+        text-shadow: $text-3d-depth-desktop $text-3d-depth-desktop 0px $hero-shadow-color-1;
 
         // Part 2: "TO EXIST"
         &:nth-child(2) {
@@ -101,7 +102,7 @@
             position: relative;
 
             // Minimal shadow for contrast, no clashing colors
-            text-shadow: 4px 4px 0px $hero-shadow-color-2;
+            text-shadow: $text-3d-depth-desktop $text-3d-depth-desktop 0px $hero-shadow-color-2;
         }
     }
 }
@@ -109,16 +110,16 @@
 // "Manifesto" Text Block
 // This applies the "Dynamic Condense" logic relative to NPC
 .manifesto {
-    font-family: $font-body;
-    font-size: 1.4rem;
-    color: $text-main;
-    line-height: 1.6;
+    font-family: $manifesto-font;
+    font-size: $manifesto-size-desktop;
+    color: $manifesto-color;
+    line-height: $manifesto-line-height;
     font-weight: 500;
 
     // Positioning
     border-left: 4px solid $volcanic-orange;
     padding-left: 25px;
-    margin-top: $home-text-gap; // Use config
+    margin-top: $manifesto-margin-top;
 
     // Dynamic Width: Allows text to flow "over" NPC's feet if NPC is far right
     max-width: $home-max-text-width; // Use config (Wider)
@@ -135,19 +136,23 @@
         opacity: 0.7;
         font-style: italic;
         color: $text-dim;
-        font-size: 1.2rem;
+        font-size: $manifesto-latin-size-desktop;
         line-height: 1.0;
         display: block; // Ensure it behaves as a block
         margin-top: 10px;
+
+        @media (max-width: 768px) {
+            font-size: $manifesto-latin-size-mobile;
+        }
     }
 }
 
 // Fixed Graffiti Tag Clipping
 .graffitiTag {
     margin-top: 10px; // Reduced from 25px to fix the 'gap'
-    font-family: $font-graffiti;
-    font-size: $tag-font-size; // Use configured size
-    color: $tag-text-color;
+    font-family: $tag-font;
+    font-size: $tag-size;
+    color: $tag-color;
     transform: rotate(-2deg);
     display: inline-block;
 
@@ -162,4 +167,20 @@
     clip-path: polygon(0% 0%, 100% 2%, 98% 100%, 2% 95%);
 
     white-space: nowrap; // Ensure it stays on one line
+
+    @media (max-width: 768px) {
+        white-space: normal; // Allow wrapping
+        max-width: 100%;
+        font-size: 1rem;
+        transform: rotate(-1deg); // Less rotation to avoid edge clip
+        padding: 5px 15px;
+    }
+}
+
+// Mobile Override for Paragraph Text
+@media (max-width: 768px) {
+    .manifesto {
+        font-size: $manifesto-size-mobile;
+        padding-right: 15px; // Ensure right padding
+    }
 }

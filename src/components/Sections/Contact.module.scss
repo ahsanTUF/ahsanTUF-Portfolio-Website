@@ -20,21 +20,25 @@
 .titleWrapper {
     text-align: center;
     margin-bottom: 80px;
-}
 
-.sectionTitle {
-    // Manual 3D text because it needs specific colors from variables
-    font-family: $font-display;
-    font-size: 6rem;
-    color: $acid-green;
-    // Shadow adjusted for contrast
-    text-shadow:
-        2px 2px 0px #1a3300, // Manual dark green
-        4px 4px 0px $bg-black;
-    margin: 0;
+    .sectionTitle {
+        // Manual 3D text because it needs specific colors from variables
+        font-family: $contact-header-font;
+        font-size: $contact-header-size-desktop;
+        color: $contact-header-color;
 
-    @media (max-width: 768px) {
-        font-size: 3.5rem;
+        text-shadow:
+            calc($text-3d-depth-desktop / 2) calc($text-3d-depth-desktop / 2) 0px $contact-shadow-color,
+            $text-3d-depth-desktop $text-3d-depth-desktop 0px $bg-black;
+        margin-bottom: $contact-header-margin-desktop;
+
+        @media (max-width: 768px) {
+            font-size: $contact-header-size-mobile;
+            margin-bottom: $contact-header-margin-mobile;
+            text-shadow:
+                calc($text-3d-depth-mobile / 2) calc($text-3d-depth-mobile / 2) 0px $contact-shadow-color,
+                $text-3d-depth-mobile $text-3d-depth-mobile 0px $bg-black;
+        }
     }
 }
 
@@ -139,15 +143,19 @@
     margin-top: 80px;
 
     a {
-        font-family: $font-graffiti;
-        font-size: 2rem;
-        color: $text-dim;
+        font-family: $social-links-font;
+        font-size: $social-links-size;
+        color: $social-links-color;
         text-decoration: none;
         transition: color 0.3s;
 
         &:hover {
-            color: $hot-pink;
-            text-shadow: 0 0 10px rgba($hot-pink, 0.5);
+            color: $social-links-hover;
+            text-shadow: 0 0 10px rgba($social-links-hover, 0.5);
+        }
+
+        @media (max-width: 768px) {
+            font-size: $social-links-size-mobile;
         }
     }
 }

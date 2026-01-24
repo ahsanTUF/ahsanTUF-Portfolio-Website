@@ -64,24 +64,24 @@
     padding-left: 20px;
 
     .mainTitle {
-        font-family: $font-display;
-        font-size: $portfolio-header-size; // Config
-        color: $portfolio-header-color; // Config
+        font-family: $portfolio-main-font; // H2 level
+        font-size: $portfolio-main-size-desktop;
+        color: $portfolio-main-color !important; // FORCE override if glitch-text is stubborn
         line-height: 0.8;
         letter-spacing: 5px;
-        text-shadow: 5px 5px 0px $portfolio-header-shadow; // Config
+        text-shadow: $text-3d-depth-desktop $text-3d-depth-desktop 0px $portfolio-header-shadow;
         text-transform: uppercase;
     }
 }
 
 .categoryTitle {
-    font-family: $font-display;
-    font-size: $portfolio-category-size; // Config
-    color: $portfolio-category-color; // Config (White)
-    margin-bottom: 30px;
+    font-family: $portfolio-cat-font; // H3 level
+    font-size: $portfolio-cat-size-desktop;
+    color: $portfolio-cat-color;
+    margin-bottom: $portfolio-cat-margin-desktop;
 
     // High Contrast 3D Shadow (Solid Black)
-    text-shadow: 4px 4px 0px $portfolio-category-shadow; // Config
+    text-shadow: $text-3d-depth-desktop $text-3d-depth-desktop 0px $portfolio-cat-shadow;
 
     padding-left: 20px;
     border-left: 5px solid $acid-green;
@@ -93,7 +93,16 @@
     --glitch-c2: #{$portfolio-glitch-2};
 
     @media (max-width: 768px) {
-        font-size: calc($portfolio-category-size * 0.6);
+        font-size: $portfolio-cat-size-mobile;
+        margin-bottom: $portfolio-cat-margin-mobile;
+    }
+}
+
+// Mobile Override for Main Wrapper
+@media (max-width: 768px) {
+    .mainHeader .mainTitle {
+        font-size: $portfolio-main-size-mobile;
+        letter-spacing: 2px;
     }
 }
 

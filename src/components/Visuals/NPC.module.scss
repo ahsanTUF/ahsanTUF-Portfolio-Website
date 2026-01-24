@@ -61,7 +61,17 @@ $beam-length: 150vh;
     // background: rgba(255, 0, 0, 0.1); 
 
     @media (max-width: 1024px) {
-        display: none; // Hide on mobile for now, or revert to fixed
+        // Mobile Override: Show but scale down and pin to bottom
+        display: block; // Un-hide
+        position: fixed;
+        float: none; // Disable flow wrapping
+        bottom: 0;
+        top: auto; // Reset top
+        right: -2rem; // Slight offset
+        height: 35vh; // Much smaller
+        width: auto;
+        z-index: 0; // Behind text to prevent blocking interaction
+        opacity: 0.8; // Blend it a bit
     }
 }
 

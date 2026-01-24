@@ -28,8 +28,8 @@ $config-button-font: 'Thats Font', sans-serif; // Buttons
 // [SIZES & COLORS]
 $hero-font-size: 5rem;
 $hero-text-color: #ffffff;
-$hero-shadow-color-1: #000000; // Shadow for "REASON"
-$hero-shadow-color-2: $acid-green; // Shadow for "TO EXIST"
+$hero-shadow-color-1: $acid-green; // Shadow for "REASON" (Green shadow on White text = Pop)
+$hero-shadow-color-2: #000000; // Shadow for "TO EXIST" (Black shadow on Green text = Contrast)
 
 $tag-font-size: 1.2rem;
 $tag-text-color: #000000;
@@ -39,8 +39,8 @@ $shadow-teal-deep: #0b474b; // Manual dark teal for About section
 
 $btn-font-size: 1.5rem;
 
-$text-main: #ff8164; // Primary Text
-$text-dim: #c0c28e; // Secondary/Muted Text
+$text-main: #eafbff; // Platinum / Off-White (Clean, readable)
+$text-dim: #8a8a8a; // Neutral Grey (No yellow tint)
 
 
 // ==========================================
@@ -57,6 +57,18 @@ $scroll-offset: 120px;
 // Home Section Text
 $home-max-text-width: 100ch; // Width of the manifesto text (Higher = wider)
 $home-text-gap: 20px; // Gap between paragraphs
+
+// ==========================================
+//   MOBILE OVERRIDES (DASHBOARD)
+//   (Tweak these to adjust phone layout)
+// ==========================================
+$mobile-header-height: 70px;
+$mobile-logo-size: 2.2rem;
+$mobile-scale-factor: 0.4; // Global Text "Shrink Ray" (0.5 = 50% size)
+$mobile-body-font-size: 0.7rem; // Paragraph text size on phones
+$mobile-ticker-size: 0.6rem; // Ticker text size
+
+// ==========================================
 
 // NPC Positioning
 $npc-right-pos: -10rem; // Controls NPC horizontal position
@@ -84,16 +96,118 @@ $glitch-offset-2: -3px;
 
 // Portfolio Card Scaling
 $card-scale-factor: 0.8; // 30% smaller (1.0 = Original size)
+// ==========================================
+//   GLITCH FX CONFIGURATION (THE "DRIP")
+// ==========================================
+$glitch-color-1: #4dd9db; // Cyan (The "Ghost" Left)
+$glitch-color-2: #ff24da; // Magenta (The "Ghost" Right)
+$glitch-dist-1: 3px; // Distance of Cyan shift
+$glitch-dist-2: -3px; // Distance of Magenta shift
+
+// ==========================================
+//   MASTER CONTROL DASHBOARD (THE HIERARCHY)
+//   (Color, Size, Spacing for every level)
+// ==========================================
+
+// --- 1. ABOUT SECTION HEADER ("WHO AM I") ---
+$about-header-font: $config-hero-font;
+$about-header-color: #d1ffda;
+$about-header-size-desktop: 5rem;
+$about-header-size-mobile: 2.5rem;
+$about-header-margin-desktop: 60px;
+$about-header-margin-mobile: 30px;
+$about-shadow-color: $shadow-teal-deep;
+
+// --- 2. CONTACT SECTION HEADER ("ESTABLISH LINK") ---
+$contact-header-font: $config-hero-font;
+$contact-header-color: #fbffdf;
+$contact-header-size-desktop: 5rem;
+$contact-header-size-mobile: 2.5rem;
+$contact-header-margin-desktop: 60px;
+$contact-header-margin-mobile: 30px;
+$contact-shadow-color: #1a3300; // Deep Green Shadow
+
+// --- 3. PORTFOLIO MAIN HEADER ("PORTFOLIO") ---
+$portfolio-main-font: $config-hero-font;
+$portfolio-main-color: #ffffff;
+$portfolio-main-size-desktop: 5rem;
+$portfolio-main-size-mobile: 3rem;
+$portfolio-header-shadow: $acid-green;
+
+// --- 4. PORTFOLIO CATEGORIES ("3D ART", "VFX") ---
+$portfolio-cat-font: $config-body-font;
+$portfolio-cat-color: #ffffff;
+$portfolio-cat-size-desktop: 3.5rem;
+$portfolio-cat-size-mobile: 2rem;
+$portfolio-cat-margin-desktop: 30px;
+$portfolio-cat-margin-mobile: 15px;
+$portfolio-cat-shadow: #000000;
+
+// --- 5. HOME MANIFESTO ("Striving to...") ---
+$manifesto-font: $config-body-font;
+$manifesto-color: $text-main;
+$manifesto-size-desktop: 1.4rem;
+$manifesto-size-mobile: 0.9rem; // Matches old $mobile-body-font-size
+$manifesto-latin-size-desktop: 1.2rem; // Explicit control for "Striving to..."
+$manifesto-latin-size-mobile: 0.8rem;
+$manifesto-line-height: 1.6;
+$manifesto-margin-top: 20px;
+
+// --- 6. SOCIAL LINKS (Icons at bottom) ---
+$social-links-font: $config-graffiti-font;
+$social-links-size: 1rem;
+$social-links-size-mobile: 1rem; // Mobile Override
+$social-links-color: $text-dim;
+$social-links-hover: $hot-pink;
+
+// --- 7. GRAFFITI TAGS (Floating text) ---
+$tag-font: $config-graffiti-font;
+$tag-size: 1.5rem;
+$tag-color: #000000;
+
+// --- 8. BODY TEXT (General Paragraphs) ---
+$body-font: $config-body-font;
+$body-color: $text-main;
+$body-size-desktop: 1.2rem;
+$body-size-mobile: 1.0rem;
+$body-line-height: 1.6;
+
+// --- 9. NAVIGATION LINKS ---
+$nav-font: $config-subheading-font;
+$nav-color: $text-main;
+$nav-size-desktop: 2.5rem;
+$nav-size-mobile: 0.8rem;
+
+// --- 10. 3D TEXT SETTINGS (Shadow Depth & Colors) ---
+$text-3d-depth-desktop: 5px; // Thickness of 3D effect on Desktop
+$text-3d-depth-mobile: 2px; // Thickness on Mobile
+$h2-shadow-color: $shadow-teal-deep; // Deprecated
+$h3-shadow-color: #000000; // Deprecated
+
+// --- 11. FONT ROLES (Base Defaults) ---
+// [HOW TO CHANGE FONTS]
+// Replace variable below with:
+// $config-hero-font ('Rubik Glitch'), $config-subheading-font ('Chinese Rocks'),
+// $config-body-font ('Rajdhani'), $config-graffiti-font ('VT323')
+// OR type: 'Arial', sans-serif;
+$font-hero: $config-hero-font;
+$font-header: $config-hero-font;
+$font-subheader: $config-body-font;
+$font-body-text: $config-body-font;
+$font-nav: $config-subheading-font;
+$font-graffiti: $config-graffiti-font;
+
+// ==========================================
 //   SYSTEM MAPPINGS (Do not edit below)
 // ==========================================
 
-// Typography Maps
-$font-display: $config-hero-font;
-$font-subheading: $config-subheading-font;
+// Typography Maps (Remapped to New Hierarchy)
+$font-display: $font-hero; // Was $config-hero-font
+$font-subheading: $font-header; // Was $config-subheading-font
 $font-graffiti: $config-graffiti-font;
-$font-body: $config-body-font;
+$font-body: $font-body-text; // Was $config-body-font
 $font-code: $config-code-font;
-$font-button: $config-button-font;
+$font-button: $font-nav; // Was $config-button-font
 
 // Glitch Animation Mixin
 @mixin hover-glitch {

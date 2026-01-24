@@ -30,9 +30,17 @@
     padding-right: 2rem;
 
     &.contentShift {
-        margin-left: $menu-width;
+        @media (min-width: 769px) {
+            margin-left: $menu-width;
+        }
+
         // The width automatically reduces by $menu-width because it's 'auto'
         // This causes the text to reflow ("Squish").
+    }
+
+    @media (max-width: 768px) {
+        padding-left: 1rem;
+        padding-right: 1rem;
     }
 }
 

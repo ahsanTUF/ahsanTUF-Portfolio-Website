@@ -18,10 +18,23 @@
     border-bottom: 4px solid $volcanic-orange;
     display: inline-block;
     padding-right: 50px;
-}
 
-.sectionTitle {
-    @include text-3d-base(5rem, #fff, $shadow-teal-deep);
+    .sectionTitle {
+        // Consuming Master Dashboard Variables
+        font-family: $about-header-font;
+        font-size: $about-header-size-desktop;
+        color: $about-header-color;
+        margin-bottom: $about-header-margin-desktop;
+        text-shadow: $text-3d-depth-desktop $text-3d-depth-desktop 0px $about-shadow-color;
+        text-transform: uppercase;
+        line-height: 1;
+
+        @media (max-width: 768px) {
+            font-size: $about-header-size-mobile;
+            margin-bottom: $about-header-margin-mobile;
+            text-shadow: $text-3d-depth-mobile $text-3d-depth-mobile 0px $about-shadow-color;
+        }
+    }
 }
 
 .contentContainer {
@@ -34,6 +47,13 @@
     @media (max-width: 1024px) {
         flex-direction: column;
         gap: 40px;
+
+        // Fix Squishing: Force children to full width
+        .statsColumn,
+        .bioColumn {
+            width: 100%;
+            flex: none; // Disable flex shrinking logic
+        }
     }
 }
 
@@ -101,11 +121,15 @@
 }
 
 .bioText {
-    font-family: $font-body;
-    font-size: 1.4rem;
-    line-height: 1.6;
-    color: $text-main;
-    margin-bottom: 30px;
+    font-family: $font-body-text;
+    font-size: $body-size-desktop;
+    line-height: $body-line-height;
+    color: $body-color;
+    margin-bottom: 20px;
+
+    @media (max-width: 768px) {
+        font-size: $body-size-mobile;
+    }
 
     b {
         color: $acid-green;
