@@ -1,41 +1,52 @@
-# Ahsan's Portfolio
+# ahsanTUF: Portfolio
 
-A high-performance, interactive portfolio website built with modern web technologies. This project emphasizes smooth animations, "game-dev" style component isolation, and a distinct aesthetic.
+A Shibuya-punk, Y2K-glitch portfolio for visuals, sound and games. It aims to feel like a 2D animated frame rather than a web page, without dropping one.
 
-## 🚀 Live Demo
-**[ahsantuf-portfolio.vercel.app](https://ahsantuf-portfolio.vercel.app)**
+**Live:** [ahsantuf-portfolio.vercel.app](https://ahsantuf-portfolio.vercel.app)
 
-## 🛠 Tech Stack
-*   **Framework**: React (Vite)
-*   **Styling**: SCSS (Modules + Global)
-*   **Icons**: React Icons
-*   **Animations**: CSS Transitions & Keyframes (Optimized)
+> **Status: work in progress.** The shell and visual style exist. Portfolio pieces, the contact form and social links are still placeholders. See the [roadmap](docs/ROADMAP.md).
 
-## ✨ Key Features
-*   **Performance-First Architecture**: Implements a "Pause Protocol" (LOD Scaling) to ensure 60fps animations during heavy layout shifts.
-*   **Modular Design**: Components are isolated with CSS Modules to prevent style leakage.
-*   **Interactive UI**: Custom menu transitions and responsive layout.
+![Target mockup](docs/art/ref-mockup.png)
 
-## 💻 Local Development
+*Target look, not a screenshot of the current site.*
 
-1.  **Clone the repository** (if you haven't already):
-    ```bash
-    git clone https://github.com/YOUR_USERNAME/portfolio-website.git
-    cd portfolio-website
-    ```
+## Stack
 
-2.  **Install dependencies**:
-    ```bash
-    npm install
-    ```
+| Concern | Choice |
+| :-- | :-- |
+| UI | React 19 |
+| Build | Vite 7 |
+| Styling | SCSS Modules, with shared settings in `src/styles/variables.scss` |
+| Motion | CSS keyframes and transitions; Framer Motion for the menu |
+| Hosting | Vercel |
 
-3.  **Run the development server**:
-    ```bash
-    npm run dev
-    ```
+## Run it locally
 
-## 📦 Deployment
-This project is automatically deployed via **Vercel** whenever changes are pushed to the `main` branch on GitHub.
+Requires Node.js 20.19+ or 22.12+.
 
-## 📄 License
-[MIT](LICENSE)
+```bash
+git clone https://github.com/ahsanTUF/ahsanTUF-Portfolio-Website.git
+cd ahsanTUF-Portfolio-Website
+npm install
+npm run dev
+```
+
+| Command | Purpose |
+| :-- | :-- |
+| `npm run dev` | Development server |
+| `npm run build` | Production build into `dist/` |
+| `npm run preview` | Serve the production build |
+| `npm run lint` | ESLint |
+
+## Documentation
+
+- [Contributing](CONTRIBUTING.md): coding rules, performance budget, checks
+- [Architecture](docs/ARCHITECTURE.md): how the app fits together, and its known traps
+- [Design](docs/DESIGN.md): visual direction and motion language
+- [Roadmap](docs/ROADMAP.md): current state, known issues, what comes next
+- [NPC prompts](docs/art/NPC_PROMPTS.md): character art prompts
+- [Archive](docs/archive/): historical notes, not current guidance
+
+## License
+
+Source code is [MIT](LICENSE). The license does **not** cover the artwork, the character, the ahsanTUF name and logo, or third-party fonts and textures, which stay under their owners' terms.

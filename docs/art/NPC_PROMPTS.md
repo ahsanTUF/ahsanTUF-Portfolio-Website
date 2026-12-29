@@ -1,10 +1,7 @@
 # NPC Animation Generation Prompts (Ludo.ai / Midjourney Style)
 
 ## Character Reference
-![Original Mockup](file:///C:/Users/user/Documents/ahsan%27s%20TUF/Web%20Dew/Portfolio%20Website/public/assets/images/ref-mockup.png)
-
-## Generated Reference (extracted)
-![Extracted Sprite](file:///C:/Users/user/Documents/ahsan%27s%20TUF/Web%20Dew/Portfolio%20Website/public/assets/images/ref-sprite.png)
+![Original mockup](ref-mockup.png)
 
 ## Core Style Definition
 > **Style**: 2D Vector Art, Graffiti Sticker Style, Y2K Aesthetic, Jet Set Radio Future inspired, Gorillaz Phase 1 inspired, Ed Edd n Eddy doodle style lines, flat coloring, cel shaded, thick rough outlines.
