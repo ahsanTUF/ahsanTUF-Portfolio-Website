@@ -17,13 +17,13 @@ $bg-asphalt: #313232;
 // ==========================================
 
 // [FONTS]
-// Options: 'Thats Font', 'Adore Cats', 'Chinese Rocks', 'VT323', 'Rajdhani', 'Rubik Glitch'
+// Options: 'Rubik Glitch', 'Protest Guerrilla', 'VT323', 'Rajdhani', 'Share Tech Mono'
 $config-hero-font: 'Rubik Glitch', sans-serif; // Main Titles
-$config-subheading-font: 'Chinese Rocks', sans-serif; // Subheaders / Links
+$config-subheading-font: 'Protest Guerrilla', sans-serif; // Subheaders / Links
 $config-graffiti-font: 'VT323', cursive; // "I also like..." / Decors
 $config-body-font: 'Rajdhani', sans-serif; // Paragraphs
 $config-code-font: 'VT323', monospace; // Terminal Code
-$config-button-font: 'Thats Font', sans-serif; // Buttons
+$config-button-font: 'Protest Guerrilla', sans-serif; // Buttons
 
 // [SIZES & COLORS]
 $hero-font-size: 5rem;
@@ -187,7 +187,7 @@ $h3-shadow-color: #000000; // Deprecated
 // --- 11. FONT ROLES (Base Defaults) ---
 // [HOW TO CHANGE FONTS]
 // Replace variable below with:
-// $config-hero-font ('Rubik Glitch'), $config-subheading-font ('Chinese Rocks'),
+// $config-hero-font ('Rubik Glitch'), $config-subheading-font ('Protest Guerrilla'),
 // $config-body-font ('Rajdhani'), $config-graffiti-font ('VT323')
 // OR type: 'Arial', sans-serif;
 $font-hero: $config-hero-font;
