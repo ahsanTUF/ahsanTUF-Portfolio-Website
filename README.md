@@ -1,12 +1,12 @@
 # ahsanTUF: Portfolio
 
-A Shibuya-punk, Y2K-glitch portfolio for visuals, sound and games. It aims to feel like a 2D animated frame rather than a web page, without dropping one.
+A portfolio for visuals, sound and games, with the look of a 90s neon tuner car meet: black, dirty and lit from underneath.
 
 **Live:** [ahsantuf-portfolio.vercel.app](https://ahsantuf-portfolio.vercel.app)
 
-> **Status: work in progress.** 3D work and more projects are on the way. See the [roadmap](docs/ROADMAP.md).
+> **Status: being rebuilt.** The plain layout is in place; textures, glow and motion come next. See the [roadmap](docs/ROADMAP.md).
 
-![Home page: slime-covered headline, a glass planet over a pixel city, graffiti, and the ahsanTUF character](public/social-preview.jpg)
+![Home page: a wide slanted headline on black, a green button, and the ahsanTUF character leaning on the right edge](public/social-preview.jpg)
 
 ## Stack
 
@@ -14,8 +14,7 @@ A Shibuya-punk, Y2K-glitch portfolio for visuals, sound and games. It aims to fe
 | :-- | :-- |
 | UI | React 19 |
 | Build | Vite 7 |
-| Styling | SCSS Modules, with shared settings in `src/styles/variables.scss` |
-| Motion | 2D canvases at 12 fps on one shared clock, small WebGL shaders for sky, slime and datamoshing, CSS |
+| Styling | SCSS Modules, using CSS variables generated from `src/look/` |
 | Hosting | Vercel |
 
 ## Run it locally
@@ -34,7 +33,9 @@ npm run dev
 | `npm run dev` | Development server |
 | `npm run build` | Production build into `dist/` |
 | `npm run preview` | Serve the production build |
+| `npm run garage` | Development server with the Garage, a page for tuning the look live |
 | `npm run lint` | ESLint |
+| `npm test` | Tests for the look settings and the Garage |
 
 ## Change the content
 
@@ -42,15 +43,14 @@ npm run dev
 | :-- | :-- |
 | Projects and categories | `src/data/projects.js` |
 | Social links, contact form key | `src/config.js` |
-| Colours, sizes, fonts | `src/styles/variables.scss` |
+| Colours, sizes, section order, what is switched on | The Garage: `npm run garage` |
 | News ticker | `src/data/ticker.js` |
-| Graffiti on the wall | `src/components/PixelWorld/graffiti.js` |
 
 ## Documentation
 
 - [Contributing](CONTRIBUTING.md): coding rules, performance budget, checks
 - [Architecture](docs/ARCHITECTURE.md): how the app fits together, and its known traps
-- [Design](docs/DESIGN.md): visual direction and motion language
+- [Design](docs/DESIGN.md): visual direction, colour, type and layout
 - [Roadmap](docs/ROADMAP.md): current state, known issues, what comes next
 - [NPC prompts](docs/art/NPC_PROMPTS.md): character art prompts
 - [Archive](docs/archive/): historical notes, not current guidance

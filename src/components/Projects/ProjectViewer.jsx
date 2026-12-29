@@ -1,13 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
 import styles from './ProjectViewer.module.scss';
-import FxBurst from '../Fx/FxBurst';
-import Slime from '../Fx/Slime';
-import { addChaos, focusMotion } from '../../lib/motion';
 
 const soundcloudPlayer = (link) => {
     const params = new URLSearchParams({
         url: link,
-        color: '#b0d227',
+        color: '#5cff2e',
         auto_play: 'true',
         hide_related: 'true',
         show_comments: 'false',
@@ -17,7 +14,7 @@ const soundcloudPlayer = (link) => {
 
 const Video = ({ item }) => {
     const [failed, setFailed] = useState(false);
-    if (failed) return <p className={styles.error} role="alert">The video did not load, so there is nothing to watch here right now. Sorry about that.</p>;
+    if (failed) return <p className={styles.error} role="alert">The video didn't load.</p>;
     return (
         <video src={item.src} poster={item.cover} controls autoPlay playsInline onError={() => setFailed(true)}>
             <a href={item.src}>Download the video</a>
@@ -49,16 +46,7 @@ const ProjectViewer = ({ item, onClose }) => {
     useEffect(() => {
         if (!item || dialogRef.current.open) return;
         dialogRef.current.showModal();
-        addChaos(1);
-        focusMotion(dialogRef.current);
     }, [item]);
-
-    useEffect(() => () => focusMotion(null), []);
-
-    const handleClose = () => {
-        focusMotion(null);
-        onClose();
-    };
 
     const close = () => dialogRef.current.close();
     const Player = item && PLAYERS[item.type];
@@ -67,27 +55,23 @@ const ProjectViewer = ({ item, onClose }) => {
         <dialog
             ref={dialogRef}
             className={`${styles.viewer} ${item?.type === 'instagram' ? styles.narrow : ''}`}
-            aria-labelledby="viewer-title"
-            onClose={handleClose}
+            aria-label={item?.title}
+            onClose={onClose}
             onClick={(e) => e.target === dialogRef.current && close()}
         >
             {item && (
-                <div className={styles.stage}>
-                    <FxBurst kind="bolts" room={70} hold />
-                    <div className={styles.frame}>
-                        <header className={styles.bar}>
-                            <h2 id="viewer-title">{item.title}</h2>
-                            <button type="button" onClick={close} aria-label="Close">X</button>
-                        </header>
-                        <Player key={item.title} item={item} />
-                        <footer className={styles.info}>
-                            <p>{item.note}</p>
-                            {item.link && (
-                                <a href={item.link} target="_blank" rel="noopener noreferrer">See the original post</a>
-                            )}
-                        </footer>
-                    </div>
-                    <Slime className={styles.slime} reach={80} seed={4} />
+                <div className={styles.frame}>
+                    <header className={styles.bar}>
+                        <h2>{item.title}</h2>
+                        <button type="button" onClick={close} aria-label="Close">X</button>
+                    </header>
+                    <Player key={item.title} item={item} />
+                    <footer className={styles.info}>
+                        <p>{item.note}</p>
+                        {item.link && (
+                            <a href={item.link} target="_blank" rel="noopener noreferrer">See the original post</a>
+                        )}
+                    </footer>
                 </div>
             )}
         </dialog>

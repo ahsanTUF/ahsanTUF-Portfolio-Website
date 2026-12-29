@@ -1,0 +1,22 @@
+@use '../../styles/tools' as *;
+
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 2px 24px;
+    padding: 12px 0;
+    border-top: 2px solid var(--concrete);
+
+    dt {
+        font-size: var(--small-size);
+        opacity: 0.8;
+    }
+
+    dd {
+        @include loud(85%);
+        font-size: var(--title-size);
+        line-height: 1.1;
+    }
+}

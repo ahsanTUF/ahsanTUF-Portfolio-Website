@@ -1,0 +1,94 @@
+@use '../../styles/tools' as *;
+
+.header {
+    position: fixed;
+    z-index: 30;
+    inset: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    height: var(--header-height);
+    padding: 0 var(--gutter);
+    background: var(--asphalt);
+
+    @include compact {
+        position: static;
+    }
+}
+
+.trigger {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin-left: -10px;
+    border: 0;
+    background: none;
+
+    @include compact {
+        display: none; // The bottom bar takes over
+    }
+}
+
+.lines {
+    width: 26px;
+    height: 18px;
+    background: linear-gradient(var(--bone) 0 0) top, linear-gradient(var(--bone) 0 0) center, linear-gradient(var(--bone) 0 0) bottom;
+    background-size: 100% 3px;
+    background-repeat: no-repeat;
+    transform: skewX(calc(var(--slant) * -1));
+
+    .trigger:hover & {
+        background-image: linear-gradient(var(--neon) 0 0), linear-gradient(var(--neon) 0 0), linear-gradient(var(--neon) 0 0);
+    }
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    font-family: var(--font-tag);
+    font-size: 2.1rem;
+    line-height: 1;
+    text-decoration: none;
+
+    span {
+        color: var(--orange);
+    }
+}
+
+// A blue neon tube with the news running through it
+.tube {
+    flex: 1;
+    min-width: 0;
+    padding: 0 12px;
+    overflow: hidden;
+    overflow: clip; // With the next line, keeps the text off the round ends
+    overflow-clip-margin: content-box;
+    border: 2px solid var(--blue);
+    border-radius: 999px;
+
+    @include wide {
+        margin-left: 12px;
+    }
+}
+
+.news {
+    display: flex;
+    width: max-content;
+    font-size: var(--small-size);
+    font-weight: 650;
+    line-height: 28px;
+    white-space: nowrap;
+    animation: run var(--news-speed) linear infinite;
+
+    span {
+        padding-right: 60px;
+    }
+}
+
+@keyframes run {
+    to {
+        transform: translateX(-50%);
+    }
+}

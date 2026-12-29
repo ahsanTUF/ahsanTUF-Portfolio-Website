@@ -1,0 +1,10 @@
+{
+    "version": 1,
+    "values": {},
+    "phone": {},
+    "layers": {},
+    "sections": {
+        "order": ["home", "vfx", "sound", "games", "3d", "about", "contact"],
+        "hidden": []
+    }
+}

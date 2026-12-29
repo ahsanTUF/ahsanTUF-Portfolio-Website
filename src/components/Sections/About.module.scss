@@ -1,107 +1,61 @@
-@use '../../styles/variables' as *;
-@use '../../styles/mixins' as *;
-
-.aboutSection {
-    @include section-base;
-    padding-top: 160px; // Room for the slime
-    @include stage($glitch-pink, $graffiti-teal);
-    color: $text-main;
-}
-
-.sectionTitle {
-    margin-bottom: $about-header-margin-desktop;
-    font-family: $about-header-font;
-    font-size: $about-header-size-desktop;
-    line-height: 1;
-    color: $about-header-color;
-    text-shadow: $text-3d-depth-desktop $text-3d-depth-desktop 0px $about-shadow-color;
-
-    @media (max-width: 768px) {
-        margin-bottom: $about-header-margin-mobile;
-        font-size: $about-header-size-mobile;
-        text-shadow: $text-3d-depth-mobile $text-3d-depth-mobile 0px $about-shadow-color;
-    }
-}
+@use '../../styles/tools' as *;
 
 .columns {
     display: grid;
-    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
-    gap: 30px 60px;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 24px 48px;
     align-items: start;
-    max-width: 1400px;
+    margin-top: 32px;
 
-    & + & {
-        margin-top: 60px;
+    @include compact {
+        margin-top: 20px;
     }
 
-    @media (max-width: 1100px) {
+    @container (max-width: 620px) {
         grid-template-columns: minmax(0, 1fr);
     }
 }
 
-// Same voice as the text on Home, so the same look
+.portrait {
+    width: 260px;
+    height: auto;
+
+    @container (max-width: 620px) {
+        width: 45%;
+        max-width: 200px;
+    }
+}
+
 .bio {
-    max-width: 75ch;
-    padding-left: 25px;
-    border-left: 4px solid $toxic-green;
-    font-size: $manifesto-size-desktop;
-    font-weight: 500;
-    line-height: $manifesto-line-height;
+    max-width: var(--measure);
 
     p + p {
-        margin-top: $home-text-gap;
-    }
-
-    @media (max-width: 768px) {
-        padding-left: 15px;
-        font-size: $body-size-mobile;
+        margin-top: 0.9em;
     }
 }
 
-.portrait {
-    justify-self: center;
-    width: min(100%, 404px); // The image's own size
-    transform: rotate(3deg);
+.garage {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 32px 64px;
+    align-items: center;
+    margin-top: 56px;
 
-    img {
-        display: block;
-        width: 100%;
-        height: auto;
-        border: 6px solid $text-main;
-        border-radius: 60px 10px 60px 10px;
-        box-shadow: 0 0 0 3px #000, 0 0 50px rgba($acid-green, 0.5);
-    }
-
-    figcaption {
-        margin-top: 4px;
-        font-family: $font-spray;
-        font-size: 2.4rem;
-        line-height: 1.2;
-        text-align: center;
-        color: $acid-green;
-        transform: rotate(-5deg);
-    }
-}
-
-.tools {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 6px;
-
-    > :nth-child(even) {
-        margin-left: 30px;
-        rotate: 3deg;
-        background: $acid-green;
+    @container (max-width: 760px) {
+        grid-template-columns: minmax(0, 1fr);
+        margin-top: 36px;
     }
 }
 
 .skill {
-    justify-self: center;
+    container-type: inline-size;
 
-    p {
-        font-family: $font-spray;
-        font-size: 2.4rem;
-        text-align: center;
+    strong {
+        @include loud(125%);
+        display: block;
+        margin-top: 6px;
+        font-size: min(25cqi, 7rem);
+        line-height: 0.9;
+        color: var(--accent);
     }
 }

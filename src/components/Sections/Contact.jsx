@@ -1,10 +1,17 @@
 import React, { useState } from 'react';
 import styles from './Contact.module.scss';
-import GlitchText from '../Visuals/GlitchText';
-import Slime from '../Fx/Slime';
+import Button from '../ui/Button';
+import Heading from '../ui/Heading';
+import Section from '../ui/Section';
 import { SOCIAL_LINKS, WEB3FORMS_KEY } from '../../config';
 
-const Contact = () => {
+const FIELDS = [
+    { name: 'name', label: 'Name', type: 'text', autoComplete: 'name' },
+    { name: 'email', label: 'Email', type: 'email', autoComplete: 'email' },
+    { name: 'message', label: 'Message' },
+];
+
+const Contact = ({ id, accent }) => {
     const [status, setStatus] = useState('');
     const [isSending, setIsSending] = useState(false);
 
@@ -13,7 +20,7 @@ const Contact = () => {
         e.preventDefault();
         if (isSending) return;
         if (!WEB3FORMS_KEY) {
-            setStatus('This form is not connected to anything yet, so nothing was sent. Please use one of the links below.');
+            setStatus("This form isn't connected yet, so nothing was sent. Please use one of the links instead.");
             return;
         }
 
@@ -33,57 +40,46 @@ const Contact = () => {
             const result = await response.json();
             if (!response.ok || !result.success) throw new Error(result.message);
             form.reset();
-            setStatus('It sent, and now it is in my inbox. Thank you for writing to me.');
+            setStatus('Sent. Thanks for the message.');
         } catch {
-            setStatus('It did not send. What you wrote is still in the box, so you do not have to type it again. You can try once more, or use one of the links below.');
+            setStatus("It didn't send. Your message is still here, so you can try again or use one of the links.");
         } finally {
             setIsSending(false);
         }
     };
 
     return (
-        <section id="contact" className={styles.contactSection} data-solid>
-            <Slime reach={130} seed={8} />
+        <Section id={id} accent={accent}>
+            <div className={styles.columns}>
+                <div>
+                    <Heading>TALK TO ME</Heading>
+                    <p className={styles.intro}>Got a project, a question or feedback? This goes straight to my inbox.</p>
+                    <ul className={styles.links}>
+                        {SOCIAL_LINKS.map(({ label, url }) => (
+                            <li key={label}><a href={url} target="_blank" rel="noopener noreferrer">{label}</a></li>
+                        ))}
+                    </ul>
+                </div>
 
-            <div className={styles.titleWrapper}>
-                <GlitchText text="TALK TO ME" as="h2" className={styles.sectionTitle} />
-            </div>
-
-            <div className={styles.formContainer}>
-                <p className={styles.intro}>This goes to my actual email inbox, and I read it there. If you want me to reply, please check that your email is spelled correctly, because that is the only way I have of finding you again.</p>
-                <form onSubmit={handleSubmit}>
-                    <div className={styles.inputGroup}>
-                        <label htmlFor="contact-name">Your name</label>
-                        <input id="contact-name" name="name" type="text" autoComplete="name" required />
-                    </div>
-
-                    <div className={styles.inputGroup}>
-                        <label htmlFor="contact-email">Your email</label>
-                        <input id="contact-email" name="email" type="email" autoComplete="email" required />
-                    </div>
-
-                    <div className={styles.inputGroup}>
-                        <label htmlFor="contact-message">What do you want to say?</label>
-                        <textarea id="contact-message" name="message" required />
-                    </div>
+                <form className={styles.form} onSubmit={handleSubmit}>
+                    {FIELDS.map(({ label, type, ...field }) => {
+                        const Tag = type ? 'input' : 'textarea';
+                        return (
+                            <label key={field.name}>
+                                {label}
+                                <Tag type={type} rows={type ? undefined : 5} required {...field} />
+                            </label>
+                        );
+                    })}
 
                     {/* Honeypot: people never see it, bots tick it */}
-                    <input type="checkbox" name="botcheck" tabIndex={-1} aria-hidden="true" style={{ display: 'none' }} />
+                    <input type="checkbox" name="botcheck" tabIndex={-1} aria-hidden="true" hidden />
 
-                    <button type="submit" className={styles.submitBtn} disabled={isSending}>
-                        {isSending ? 'SENDING IT...' : 'SEND IT'}
-                    </button>
-                    <p className={styles.formStatus} role="status">{status}</p>
+                    <Button type="submit" disabled={isSending}>{isSending ? 'Sending...' : 'Send'}</Button>
+                    <p className={styles.status} role="status">{status}</p>
                 </form>
             </div>
-
-            <div className={styles.socialLinks}>
-                {SOCIAL_LINKS.map(({ label, url }) => (
-                    <a key={label} href={url} target="_blank" rel="noopener noreferrer">{label}</a>
-                ))}
-            </div>
-
-        </section>
+        </Section>
     );
 };
 

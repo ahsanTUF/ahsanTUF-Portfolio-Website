@@ -1,0 +1,113 @@
+// The Garage has its own colours, or it would change along with the site
+.garage {
+    --g-neon: #5cff2e;
+    --g-line: #32362e;
+    display: grid;
+    grid-template: auto minmax(0, 1fr) / 280px minmax(0, 1fr) 330px;
+    height: 100vh;
+    background: #0b0c0a;
+    color: #e6e3d6;
+    font: 13px/1.4 'Segoe UI', system-ui, sans-serif;
+    color-scheme: dark;
+
+    // Not the ones Tweakpane made
+    button:not([class^='tp-']),
+    select,
+    input:not([class^='tp-']) {
+        min-width: 0;
+        height: 28px;
+        padding: 0 9px;
+        border: 0;
+        border-radius: 0;
+        background: #1d1f1b;
+        color: inherit;
+        font: inherit;
+    }
+
+    button:not([class^='tp-']):hover:not(:disabled) {
+        background: var(--g-line);
+    }
+
+    button:disabled {
+        opacity: 0.4;
+    }
+
+    button[aria-pressed='true']:not([class^='tp-']) {
+        color: var(--g-neon);
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--g-neon);
+        outline-offset: 1px;
+    }
+
+    h2 {
+        margin-bottom: 8px;
+        font-size: 13px;
+        font-weight: 600;
+        opacity: 0.7;
+    }
+
+    form {
+        display: flex;
+        flex: 1;
+        gap: 4px;
+
+        input {
+            flex: 1;
+        }
+    }
+}
+
+.bar {
+    display: flex;
+    flex-wrap: wrap;
+    grid-column: 1 / -1;
+    align-items: center;
+    gap: 8px 24px;
+    padding: 10px 16px;
+    border-bottom: 2px solid var(--g-line);
+
+    h1 {
+        font-size: 16px;
+        font-weight: 800;
+        font-style: italic;
+    }
+}
+
+.buttons {
+    display: flex;
+    gap: 2px;
+}
+
+.note {
+    flex: 1;
+    min-width: 120px;
+    text-align: right;
+    opacity: 0.8;
+}
+
+.garage button.save:not(:disabled, [class^='tp-']) {
+    background: var(--g-neon);
+    color: #0b0c0a;
+    font-weight: 700;
+}
+
+.side {
+    padding: 16px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+}
+
+.hint {
+    margin: 8px 0 12px;
+    opacity: 0.7;
+}
+
+.stage {
+    display: flex;
+    gap: 16px;
+    min-width: 0;
+    padding: 12px 16px 16px;
+    border-inline: 2px solid var(--g-line);
+}

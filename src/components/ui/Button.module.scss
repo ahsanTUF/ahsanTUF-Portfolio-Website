@@ -1,0 +1,23 @@
+@use '../../styles/tools' as *;
+
+.button {
+    @include loud(100%);
+    @include decal;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0 28px;
+    font-size: 1.125rem;
+    line-height: 1.1;
+    text-decoration: none;
+
+    &:hover::before,
+    &:active::before {
+        background: var(--bone);
+    }
+
+    &:disabled {
+        opacity: 0.6;
+    }
+}

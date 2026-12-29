@@ -4,66 +4,62 @@ A single-page React app. Projects come from `src/data/projects.js`; other text l
 
 ```text
 src/
-  main.jsx              Entry; loads global styles
+  main.jsx              Entry
+  App.jsx               Shell; owns the menu state and arranges the sections
   config.js             Social links and contact form key
-  data/projects.js      Portfolio categories and items; also builds the menu
-  data/ticker.js        News in the header
-  App.jsx               Shell; owns the menu state
-  lib/                  Shared by every canvas: clock, mounting, WebGL, gel, ink strokes, glitch, colours
+  data/                 Projects and categories, news ticker
+  look/
+    schema.js           Every setting and layer: defaults and limits
+    look.json           What differs from the defaults; written by the Garage
+    look.js             Checks a look and turns it into CSS variables
+    store.js            The look the page is wearing right now
+    Layer.jsx           Shows something only while its layer is on
+    screen.js           The width where the phone layout starts
   components/
-    PixelWorld/         The rooftop behind everything: sky, pixel city, car, wall, spray paint
-    Fx/                 Slime edges, wings, flames and lightning
-    Header/             Logo, hamburger, news ticker
-    Navigation/         Slide-out menu
-    Sections/           Home, Portfolio, About, Contact
-    Projects/           Project cards and the player dialog
-    Datamosh/           Work-in-progress panel and its WebGL engine
-    Visuals/            NPC, glitch text, burning text, tape, cursor
+    ui/                 Building blocks: Section, Heading, Button, Decal, SpecSheet
+    Shell/              Header, side menu, bottom bar
+    Sections/           One file per section, listed in index.js
+    Projects/           Cards, covers and the player dialog
+    Character/          The ahsanTUF character
+    Cursor/             Custom cursor
+  garage/               Tuning page, development only
   styles/
-    variables.scss      Every tweakable setting
-    mixins.scss         Shared layout and text mixins
-    global.scss         Fonts and reset
+    global.scss         Fonts, reset, accents
+    _tools.scss         Mixins: screen sizes, loud lettering, decal shape
+garage.html             Page of the Garage; not part of the build
 public/                 Copied to the deployed site as is
 ```
 
 ## How it works
 
-**Menu and layout.** `App` holds `isMenuOpen`. On screens wider than 768px, opening the menu gives `<main>` a left margin of `$menu-width`, so content narrows ("squish") instead of being pushed off-screen. On smaller screens the menu covers the page.
+**Look.** Each entry in `schema.js` becomes a CSS variable of the same name, so `hero-size` is `var(--hero-size)`. Changes are kept in `look.json`: under `values`, or under `phone` for narrow screens only. Phones follow the main value unless the setting has a phone value of its own. Wrong types fall back to the default and numbers outside the limits are pulled back in, so a bad file can't break the page.
 
-**One clock.** `lib/motion.js` drives every 2D canvas at 12 drawings a second. Canvases take turns within a small time budget per frame, so many at once don't make scrolling stutter, and the clock stops when nothing is on screen. While a project is open, `focusMotion` lets only the canvases inside the dialog move. The clock also keeps one number, *chaos* (0 to 1), raised by fast mouse movement, scrolling and clicks. Effects read it to decide how badly to glitch.
+**Layers.** Anything decorative is a layer: it can be on everywhere, on computers only, on phones only, or off. It declares its name and settings in a `layer.js` in its own folder, is listed in `LAYERS` in `schema.js`, and is drawn inside `<Layer id="...">`. The Garage then shows its switch and sliders by itself. If a layer crashes it disappears and the page carries on. `--<id>-on` is 1 or 0 in CSS, for space that is only needed while the layer is there.
 
-**Canvases.** `mountCanvas` in `lib/canvas.js` handles what every canvas needs: its resolution, drawing only on screen, rebuilding after a resize, one still frame for reduced motion, and cleanup. A new effect only supplies `create(ctx, width, height, scale)` returning `{ draw(frame), destroy() }`.
+**Garage.** `npm run garage` opens `garage.html`, which shows the real site in two frames, one as wide as a computer and one as wide as a phone, and sends them the look being worked on. Saving goes through the Vite plugin in `garage/server.js`, which can only write `look.json` and `garage/presets/`. Unsaved work is kept in the browser. None of it is in the build, because that starts from `index.html`.
 
-**Slime.** `Fx/drips.js` moves the drops, and each caller draws them as flat shapes. `lib/gel.js` then gives those shapes gloss, refraction and an ink line in a shader, and datamoshes them: some blocks stop updating and drag old pixels along, with their colour channels swapped. All slime on the page shares one WebGL context, because browsers allow only a few.
+**Sections.** `Sections/index.js` lists every section with its name, accent and component; the menu and the bottom bar are built from the same list. `look.json` sets the order and hides sections. One missing from the order still shows, at the end. Categories in `projects.js` become sections by themselves.
 
-**WebGL.** `lib/gl.js` holds the helpers. There are three contexts: sky, slime and the datamosh panel. Shaders compile in the background; check `isReady()` before running one, or the page freezes until it is done. Without WebGL the slime is drawn flat, the sky becomes pixel art (`sky.js`) and the panel uses CSS.
+**Two layouts.** Above 1024px there is a fixed header with a side menu, and the character stands at the right edge with space reserved for him. Opening the menu gives `<main>` a left margin, so content narrows instead of being pushed off-screen. At 1024px and below there is a bottom bar instead of the menu, projects swipe sideways, and the character appears on Home only. The bottom bar hides while a form field is focused, to make room for the keyboard.
 
-**Pause Protocol.** Toggling the menu calls `pauseMotion(450)`, which freezes all 2D canvases while the layout moves.
+**Headline.** Sized in `cqi`, a percentage of its own column, so it fits with the menu open, on any screen.
 
-**Rooftop.** Two stacked canvases. The back one is `aero.js`, a shader that draws the aurora, planet, light trails and bubbles around the pixel city from `city.js`. The front one is drawn by `world.js`: `car.js`, `wall.js`, `spray.js`, slime, floor reflection. `graffiti.js` lists what gets sprayed; a new piece is one function returning a canvas, so hand-drawn images work too. Visitors can spray with the mouse held down, or tap on touch screens. Painting never starts on text, controls or anything inside a `data-solid` section, so mark new opaque sections with it.
+**Accents.** A section sets `data-accent`, and everything inside uses `var(--accent)`.
 
-**Glitch text.** `GlitchText` measures its real letters, repaints them on a canvas exactly on top with an ink outline, then adds colour ghosts, torn slices and slime. The real text stays underneath for screen readers, search and selection, and is only made transparent once the canvas is ready.
+**Projects.** Each item has a `type`. `video`, `audio` and `instagram` open `ProjectViewer`, a native `<dialog>`; `link` opens a new tab. The player exists only while the dialog is open, so nothing loads until asked and closing always stops playback. To add a type, add an entry to `PLAYERS` in `ProjectViewer.jsx` and `ACTIONS` in `ProjectCard.jsx`. A project without a picture shows a plain symbol; `focus` says which part of a picture must stay visible when it is cropped.
 
-**Bursts.** `FxBurst` draws wings, flames or lightning around its parent, using the strokes in `lib/ink.js`. The wings come in three styles, one per hover; add another to `STYLES` in `wingsPainter.js`.
+**Character.** Four drawings in one WebP strip, stepped through with CSS at 12 fps.
 
-**NPC.** Four drawings in one WebP strip, stepped through with CSS `background-position` at 12 fps. An invisible button over him sets off `FxBurst` effects. It is `position: fixed` at the right edge. Above 1024px, `<main>` keeps `$npc-gutter` of space clear for it; below that it is smaller and sits behind the text. Position and size are the `$npc-*` settings.
-
-**Projects.** Each item has a `type`. `video`, `audio` and `instagram` open `ProjectViewer`, a native `<dialog>`; `link` opens a new tab. The player exists only while the dialog is open, so videos, SoundCloud and Instagram load nothing until asked, and closing always stops playback. To add a type, add an entry to `PLAYERS` in `ProjectViewer.jsx` and `ACTIONS` in `ProjectCard.jsx`. `ProjectCover` shows the real image and datamoshes it on hover; items without an image use a moving pixel drawing from `pixelScenes.js`.
-
-**Datamosh.** `DatamoshPanel` loads `engine.js` when it comes within 400px of the screen and runs it at 12 fps only while visible. `scene.js` draws a clean 3D render, `shaders.js` then builds each frame by moving blocks of the previous one. With reduced motion it draws one still frame. If WebGL is missing, slow or crashes, a CSS version underneath shows instead.
-
-**Stacking.** Header 10010, menu 9000, NPC 50, rooftop -1. The cursor sits on top at 999999, except over dialogs, which the browser always draws highest. The native cursor returns there.
+**Stacking.** Cursor 100, header and bottom bar 30, menu 20, character 10. Dialogs are always above everything, so the native cursor returns there.
 
 ## Known traps
 
-**`overflow-x: hidden` breaks sticky positioning.** It turns an element into a scroll container, so a sticky child sticks to that instead of the page. Use `overflow-x: clip`, as `.appContainer` does.
-
-**A sticky float cannot make text ripple around it as you scroll.** The browser wraps text around a float's original layout position; sticky only moves where it is painted. Sections with `overflow: hidden` also refuse to wrap around outside floats at all. That is why the NPC has a reserved gutter, which costs nothing per frame. The true liquid effect needs line widths recomputed in JavaScript while scrolling, so limit it to one short block if it is ever added.
+**`overflow-x: hidden` breaks sticky positioning.** It turns an element into a scroll container, so a sticky child sticks to that instead of the page. Use `overflow-x: clip`, as `main` does.
 
 **The menu stays in the page when closed.** It is hidden with `visibility` and `inert`, so keyboard users don't tab into it.
 
-**Two media queries must stay opposites.** `global.scss` hides the native cursor exactly where `CustomCursor.module.scss` shows the custom one. If they drift apart, some visitors get no cursor.
+**The 1024px limit is written in four places.** `look/screen.js`, `styles/_tools.scss`, and the cursor queries in `global.scss` (hides the native one) and `Cursor.module.scss` (hides ours). If they drift apart, some visitors get no cursor or half of each layout.
 
-**Japanese text needs its characters in the font.** `DotGothic16-subset.woff2` holds only the characters in use. New ones fall back to a system font until the subset is rebuilt.
+**Japanese text needs its characters in the font.** `NotoSansJP-subset.woff2` holds only those in the ticker. New ones fall back to a system font until the subset is rebuilt.
 
 Open problems are tracked in the [roadmap](ROADMAP.md).

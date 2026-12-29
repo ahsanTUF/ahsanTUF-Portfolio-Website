@@ -1,47 +1,17 @@
-@use './styles/variables' as *;
+@use './styles/tools' as *;
 
-.appContainer {
-    min-height: 100vh;
-    position: relative;
-    overflow-x: clip; // Prevents side scroll without creating a scroll container
-}
+.main {
+    overflow-x: clip; // Nothing inside may widen the page, or phones zoom out
 
-.mainContent {
-    padding-top: $content-top-offset; // Use config
-    // "Safe Squish" Logic:
-    // 1. We start with 0 margin.
-    // 2. When .contentShift is active, we add left margin.
-    // 3. The `width` remains `auto` (default block behavior), so it naturally shrinks.
-    margin-left: 0;
-    margin-right: 0; // Ensure full width usage initially
+    @include wide {
+        padding-top: var(--header-height);
+        // Clear of the character: his width, which is 36% of his height, and where he stands
+        padding-right: calc((var(--character-size) * 0.36 + var(--gutter) / 2) * var(--character-on));
+        transition: margin-left 0.3s ease-out;
 
-    // Smooth Transition for the "Squish"
-    transition: margin-left 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-    will-change: margin-left;
-
-    // Fluid Layout
-    display: block;
-    width: auto;
-    box-sizing: border-box;
-    padding-left: 2rem;
-    padding-right: 2rem;
-
-    // Keep a clear gutter for the NPC, so text never runs under him
-    @media (min-width: 1025px) {
-        padding-right: $npc-gutter;
-    }
-
-    &.contentShift {
-        @media (min-width: 769px) {
-            margin-left: $menu-width;
+        // The open menu narrows the page instead of covering it
+        &.squished {
+            margin-left: var(--menu-width);
         }
-
-        // The width automatically reduces by $menu-width because it's 'auto'
-        // This causes the text to reflow ("Squish").
-    }
-
-    @media (max-width: 768px) {
-        padding-left: 1rem;
-        padding-right: 1rem;
     }
 }

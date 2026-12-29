@@ -1,0 +1,47 @@
+@use '../../styles/tools' as *;
+
+.bar {
+    position: fixed;
+    z-index: 30;
+    inset: auto 0 0;
+    height: var(--bar-height);
+    padding: 0 max(8px, env(safe-area-inset-right, 0px)) env(safe-area-inset-bottom, 0px) max(8px, env(safe-area-inset-left, 0px));
+    border-top: 2px solid var(--concrete);
+    background: var(--asphalt);
+
+    @include wide {
+        display: none;
+    }
+
+    // Out of the way of the on-screen keyboard
+    :global(body:has(input:focus, textarea:focus)) & {
+        display: none;
+    }
+
+    ul {
+        display: flex;
+        max-width: 600px;
+        height: 100%;
+        margin: 0 auto;
+    }
+
+    li {
+        flex: 1;
+    }
+
+    a {
+        @include loud(70%);
+        display: grid;
+        place-items: center;
+        height: 100%;
+        border-top: 4px solid transparent;
+        margin-top: -2px;
+        font-size: 1.05rem;
+        text-decoration: none;
+
+        &[aria-current] {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+    }
+}

@@ -1,0 +1,51 @@
+// Colours and sizes are CSS variables from src/look. Only what CSS variables can't do is here.
+
+// Keep in step with COMPACT_QUERY in look/screen.js
+$compact: '(max-width: 1024px)';
+
+@mixin compact {
+    @media #{$compact} {
+        @content;
+    }
+}
+
+// Phones and tablets held sideways, where height is what runs out
+@mixin sideways {
+    @media #{$compact} and (orientation: landscape) {
+        @content;
+    }
+}
+
+@mixin wide {
+    @media not all and #{$compact} {
+        @content;
+    }
+}
+
+// Loud lettering: heavy, slanted, any width from 50% to 125%
+@mixin loud($stretch: 100%) {
+    font-family: var(--font);
+    font-weight: 900;
+    font-style: italic;
+    font-stretch: $stretch;
+    text-transform: uppercase;
+    line-height: 0.95;
+}
+
+// The one shape on the site: a decal cut at the same angle as the lettering
+@mixin decal($colour: var(--accent)) {
+    position: relative;
+    isolation: isolate;
+    border: 0;
+    background: none;
+    color: var(--asphalt);
+
+    &::before {
+        content: '';
+        position: absolute;
+        z-index: -1;
+        inset: 0;
+        background: $colour;
+        transform: skewX(calc(var(--slant) * -1));
+    }
+}

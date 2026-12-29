@@ -1,0 +1,11 @@
+.section {
+    padding: calc(var(--section-gap) / 2) var(--gutter);
+}
+
+// Sizes in cqi inside refer to this column, so lettering fits whether the menu is open or not
+.column {
+    container-type: inline-size;
+    width: 100%; // It would shrink to nothing inside a grid
+    max-width: var(--page-width);
+    margin-inline: auto;
+}

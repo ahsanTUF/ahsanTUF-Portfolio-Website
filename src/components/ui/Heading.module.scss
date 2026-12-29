@@ -1,0 +1,11 @@
+@use '../../styles/tools' as *;
+
+.heading {
+    @include loud(var(--heading-stretch));
+    font-size: clamp(var(--heading-min), 7cqi, var(--heading-max));
+    text-wrap: balance;
+}
+
+.slashes {
+    color: var(--accent);
+}

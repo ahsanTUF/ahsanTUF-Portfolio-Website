@@ -1,160 +1,92 @@
-@use '../../styles/variables' as *;
+@use '../../styles/tools' as *;
 
-.homeSection {
-    min-height: 100vh;
-    // display: flex; // REMOVED: Flexbox creates a BFC which BLOCKS shape-outside wrapping text.
-    // align-items: center; 
+.home {
+    display: grid;
+    align-content: center;
+    min-height: calc(100svh - var(--header-height) - var(--bar-height));
 
-    // We want standard Flow layout so text wraps around the float
-    display: block;
-
-    // Adjusted padding for better fit on standard screens
-    padding-left: 0; // Let the global app padding handle it
-    padding-right: 0; // Removing right padding so Spacer hits the edge
-    position: relative;
-    z-index: 10;
-
-    // Ensure content gets centered vertically if needed, usage of padding-top is preferred
-    padding-top: max(15vh, #{$header-height + 35px}); // Never slide under the header
-}
-
-@media (max-width: 1024px) {
-    .homeSection {
-        padding-left: 100px;
-        padding-right: 50px;
-        flex-direction: column;
-        justify-content: center;
-        align-items: flex-start;
-        padding-top: $header-height + 35px;
+    @include compact {
+        padding-top: 20px;
+        padding-bottom: 0; // The character stands on the bottom bar
     }
 }
 
-@media (max-width: 768px) {
-    .homeSection {
-        padding-left: 30px;
-        padding-right: 30px;
-        padding-top: 150px; // Clear fixed header
-    }
-}
+// Sized by the column it is in, so it always takes the full width and never spills
+.headline {
+    @include loud(var(--hero-stretch));
+    font-size: var(--hero-size);
+    line-height: 0.92;
 
-.contentWrapper {
-    max-width: 1400px; // Allow fuller width
-    width: 100%;
-    position: relative;
-    padding-top: $content-top-offset; // PUSH DOWN to clear header (was margin-top: -100px)
-
-    // Background Graffiti Splat
-    &::before {
-        content: '';
-        position: absolute;
-        top: 0; // Align with wrapper
-        left: -10%;
-        width: 130%;
-        height: 130%;
-        background: radial-gradient(circle at center,
-                rgba($bg-dark-grey, 0.9) 0%,
-                transparent 70%);
-        z-index: -1;
-        filter: blur(40px);
-    }
-}
-
-.titleWrapper {
-    margin-bottom: 30px; // Condense vertical space
-    position: relative;
-
-    @media (max-width: 1024px) {
-        white-space: normal;
-        text-align: left;
+    span {
+        white-space: nowrap;
     }
 
-    .mainTitle {
-        font-family: $font-display;
-        font-size: $hero-font-size; // Use configured size
-        color: $hero-text-color;
-
-        @media (max-width: 1200px) {
-            font-size: calc($hero-font-size * 0.7);
+    @include compact {
+        span {
+            display: block;
         }
+    }
 
-        @media (max-width: 768px) {
-            font-size: calc($hero-font-size * 0.5);
-            text-shadow: $text-3d-depth-mobile $text-3d-depth-mobile 0px $hero-shadow-color-1;
-        }
+    // Both words on one line
+    @include sideways {
+        font-size: calc(var(--hero-size) / 2);
 
-        line-height: 1;
-        text-transform: uppercase;
-        display: inline-block; // Single Line
-        letter-spacing: 3px;
-        margin: 0;
-        margin-right: 20px; // Space between REASON and TO EXIST
-        padding: 0;
-
-        // Remove 3D Text Shadow for "That's Font" as requested (it has built-in 3D)
-        // Only keep a subtle drop shadow for readability against background
-        text-shadow: $text-3d-depth-desktop $text-3d-depth-desktop 0px $hero-shadow-color-1;
-
-        // Part 2: "TO EXIST"
-        &:nth-child(2) {
-            margin: 0; // Reset margin
-            color: $acid-green;
-            position: relative;
-
-            // Minimal shadow for contrast, no clashing colors
-            text-shadow: $text-3d-depth-desktop $text-3d-depth-desktop 0px $hero-shadow-color-2;
+        span {
+            display: inline;
         }
     }
 }
 
-// "Manifesto" Text Block
-// This applies the "Dynamic Condense" logic relative to NPC
-.manifesto {
-    font-family: $manifesto-font;
-    font-size: $manifesto-size-desktop;
-    color: $manifesto-color;
-    line-height: $manifesto-line-height;
-    font-weight: 500;
+.body {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 32px 48px;
+    margin-top: 36px;
 
-    // Melting Effect REMOVED
-
-
-
-    // Positioning
-    border-left: 4px solid $toxic-green;
-    padding-left: 25px;
-    margin-top: $manifesto-margin-top;
-
-    // Dynamic Width: Allows text to flow "over" NPC's feet if NPC is far right
-    max-width: $home-max-text-width; // Use config (Wider)
-
-    background: linear-gradient(90deg, rgba(0, 0, 0, 0.88) 55%, transparent 100%);
-    padding-top: 15px;
-    padding-bottom: 15px;
-
-    p {
-        margin-bottom: $home-text-gap;
-    }
-
-    .latin {
-        opacity: 0.7;
-        font-style: italic;
-        color: $text-dim;
-        font-size: $manifesto-latin-size-desktop;
-        line-height: 1.0;
-        display: block; // Ensure it behaves as a block
-        margin-top: 10px;
-
-        @media (max-width: 768px) {
-            font-size: $manifesto-latin-size-mobile;
-        }
+    @include compact {
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 20px 16px;
+        margin-top: 24px;
     }
 }
 
+.intro {
+    max-width: var(--measure);
 
-// Mobile Override for Paragraph Text
-@media (max-width: 768px) {
-    .manifesto {
-        font-size: $manifesto-size-mobile;
-        padding-right: 15px; // Ensure right padding
+    p + p {
+        margin-top: 0.7em;
+    }
+
+    @include compact {
+        grid-column: 1 / -1;
+    }
+}
+
+.striving {
+    display: grid;
+    gap: 10px;
+    align-content: start;
+    font-size: var(--small-size);
+    font-style: italic;
+    line-height: 1.35;
+    opacity: 0.8;
+}
+
+.action {
+    @include compact {
+        align-self: end;
+        padding-bottom: 24px;
+    }
+}
+
+.figure {
+    display: none;
+
+    @include compact {
+        display: block;
+        grid-column: 2;
+        grid-row: 2 / span 2;
+        align-self: end;
+        padding-right: 8px;
     }
 }

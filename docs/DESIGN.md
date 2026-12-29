@@ -1,66 +1,51 @@
 # Design direction
 
-**"The Shibuya Standard":** Y2K gloss and Shibuya street punk in one picture, chaotic but controlled. Pixel art is one ingredient, not the style.
+**A car meet under a bridge at night.** Dirty at rest, lit when you focus on it, hot when it moves.
 
-![Target mockup](art/ref-mockup.png)
-
-## References
-
-| Reference | What to take from it |
-| :-- | :-- |
-| *Spider-Verse* | Misregistered colour, torn frames, animation held on twos |
-| *Arcane* (Jinx) | Neon scribbles over the frame, painterly grit, frantic hand-drawn accents |
-| *NFS Unbound* | Hand-drawn wings, smoke and lightning bursting from a character or car |
-| *Jet Set Radio*, Gorillaz Phase 1 | Thick rough outlines, flat cel colour, graffiti stickers |
-| Y2K / Shibuya punk | Chrome, sparkles, Japanese signs, torn posters, acid colour on black |
-| Frutiger Aero | Gloss, glass panels, bubbles, aurora, light rings |
-| Datamoshing | Slime and pictures that rot into the wrong pixels and colours |
-| Pixel art | Only the city, the dinosaur, the logo and a few project covers |
+The site is being built in steps, so parts of this are not there yet. The [roadmap](ROADMAP.md) says which. The drawing in [art/ref-mockup.png](art/ref-mockup.png) belongs to an earlier direction.
 
 ## Rules
 
-1. **Hand-drawn beats generated.** The site says it is against AI slop, so its art should prove it.
-2. **One loud thing per screen.** Everything else holds still so it can hit.
-3. **Not a comic book.** No halftone dots, starbursts or speech-bubble lettering. Think game screen, spray paint and slime.
-4. **Readable first.** Body text never glitches. Slime sits on top of and under letters, not across them, and a torn heading recovers within half a second.
-5. **Stepped, not smooth.** Character and effect motion runs at 8 to 12 drawings per second. Scrolling and the cursor stay at full frame rate.
+1. **Type first.** The lettering is the picture. Everything else supports it.
+2. **One loud thing per screen.** The rest holds still so it can hit.
+3. **Glow comes from underneath.** Like underglow on a car: on the thing in focus, not on everything.
+4. **Hot, not broken.** Fast motion leaves soft thermal colours behind. No blocks, no low resolution, no torn body text.
+5. **Hand-drawn beats generated.** The site says it is against AI slop, so its art should prove it.
+6. **Readable first.** Content works with every effect turned off.
+
+Tried and dropped: mixing several styles, Frutiger Aero, pixel art, comic-book effects, wings bigger than the character.
 
 ## Voice
 
-Text is written the way ahsanTUF writes: earnest, literal, explaining things. No terminal jargon (`SYSTEM ONLINE`), no taglines, no marketing words, and only true facts.
+Plain and short. Say what a thing is and stop. No jokes that need explaining, no taglines, no marketing words, and only true facts. The quote and the "Striving to" lines on Home are ahsanTUF's own words and stay as they are.
 
 ## Colour
 
-| Variable | Value | Appears as |
+| Setting | Value | Used for |
 | :-- | :-- | :-- |
-| `$acid-green` | `#b0d227` | Acid green |
-| `$toxic-green` | `#42eb6d` | Bright green |
-| `$graffiti-teal` | `#4cd0d9` | Teal |
-| `$hot-pink` | `#b71e51` | Deep pink |
-| `$glitch-pink` | `#ff24da` | Hot pink, in glitches and slime |
-| `$bg-black` | `#050505` | Near black |
+| `asphalt` | `#0b0c0a` | Background |
+| `concrete` | `#1d1f1b` | Panels, form fields |
+| `bone` | `#e6e3d6` | Text |
+| `neon` | `#5cff2e` | Main accent, buttons |
+| `blue` | `#3f7bff` | Accent |
+| `orange` | `#e0662b` | Accent, logo |
+| `olive` | `#8a9050` | Quiet accent |
 
-The palette is deliberately green-led. The rust orange in the mockup is not used.
+Each section has one accent. Buttons and labels are flat decals cut at the same angle as the lettering.
 
 ## Type
 
 | Role | Font |
 | :-- | :-- |
-| Main headings, burning words, graffiti | Rubik Wet Paint |
-| Navigation and buttons | Protest Guerrilla |
-| Body | Rajdhani |
-| Handwriting, tags | Sedgwick Ave Display |
-| Japanese | DotGothic16 (subset) |
-| Logo, tags, terminal text | VT323 |
+| Headlines, labels, body | Saira, one variable font from narrow to very wide |
+| Logo | Sedgwick Ave Display |
+| Japanese | Noto Sans JP (subset) |
 
 All are under the SIL Open Font License, which permits commercial use. License texts are in `public/assets/fonts/licenses/`.
 
 ## Layout
 
-- **Surfaces:** the `gel`, `glass` and `stage` mixins in `mixins.scss` make glossy buttons, glass panels and lit section backgrounds. Use them instead of flat boxes.
-- **Project cards:** glass panels showing the real cover. On hover the cover datamoshes and hand-drawn electricity comes off the card.
-- **Header:** fixed on top, with logo and ticker.
-- **Section tops:** slime runs off the edge and reaches for the pointer.
-- **Menu:** slides from the left beneath the header; its first item clears the header.
-- **Content:** the page is the only vertical scroller. No nested scrollbars, no side scroll.
-- **NPC:** leans against the right edge on every section, fully visible, never covering text. On hover he grows wings, a different kind each time: scribbled feathers, glass butterfly or slime bat. He explodes when pressed.
+- **Desktop:** the first project in a category is large, the others smaller beside it. The character stands at the right edge and never covers text.
+- **Phone:** made for one thumb. Navigation at the bottom, projects swiped sideways, no fixed header.
+- **3D Art:** a slim strip after the finished work, until there are pieces to show.
+- **Scrolling:** the page is the only vertical scroller, with no nested scrollbars and no side scroll of the page itself.

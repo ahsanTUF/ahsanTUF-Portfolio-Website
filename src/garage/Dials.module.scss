@@ -1,0 +1,48 @@
+.dials {
+    --tp-base-background-color: transparent;
+    --tp-base-shadow-color: transparent;
+    --tp-base-font-family: 'Segoe UI', system-ui, sans-serif;
+    --tp-base-border-radius: 0;
+    --tp-blade-border-radius: 0;
+    --tp-blade-value-width: 140px;
+    --tp-container-background-color: #1d1f1b;
+    --tp-container-background-color-hover: #282b25;
+    --tp-container-background-color-focus: #32362e;
+    --tp-container-background-color-active: #3a3f35;
+    --tp-container-foreground-color: #e6e3d6;
+    --tp-label-foreground-color: #b9b8ab;
+    --tp-input-background-color: #282b25;
+    --tp-input-background-color-hover: #32362e;
+    --tp-input-background-color-focus: #3a3f35;
+    --tp-input-background-color-active: #3a3f35;
+    --tp-input-foreground-color: #5cff2e;
+    --tp-groove-foreground-color: #32362e;
+
+    // Every row gets a reset button after its value
+    :global(.tp-lblv) {
+        padding-right: 28px;
+
+        > button:not([class^='tp-']) {
+            position: absolute;
+            top: 0;
+            right: 2px;
+            width: 22px;
+            height: 20px;
+            padding: 0;
+            background: none;
+            color: #e0662b;
+            font-size: 14px;
+            line-height: 20px;
+
+            &[hidden] {
+                display: none;
+            }
+        }
+    }
+
+    :global(.tp-lblv_l) {
+        font-size: 12px;
+        line-height: 1.25;
+        align-self: center;
+    }
+}

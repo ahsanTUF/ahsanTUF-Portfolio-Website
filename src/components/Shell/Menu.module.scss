@@ -1,0 +1,40 @@
+@use '../../styles/tools' as *;
+
+.menu {
+    position: fixed;
+    z-index: 20;
+    top: var(--header-height);
+    bottom: 0;
+    left: 0;
+    width: var(--menu-width);
+    padding: 32px 16px 32px var(--gutter);
+    overflow-y: auto; // Short screens
+    background: var(--asphalt);
+    transform: translateX(-100%);
+    visibility: hidden;
+    transition: transform 0.3s ease-out, visibility 0s 0.3s;
+
+    &.open {
+        transform: none;
+        visibility: visible;
+        transition-delay: 0s;
+    }
+
+    @include compact {
+        display: none;
+    }
+
+    a {
+        @include loud(80%);
+        display: flex;
+        align-items: center;
+        min-height: 44px;
+        font-size: 1.6rem;
+        text-decoration: none;
+
+        &:hover,
+        &[aria-current] {
+            color: var(--accent);
+        }
+    }
+}

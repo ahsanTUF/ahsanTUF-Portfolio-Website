@@ -1,0 +1,37 @@
+@use '../../styles/tools' as *;
+
+.shelf {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+    gap: var(--gap);
+    margin-top: 32px;
+
+    // One project at a time, swiped sideways. The next one peeks in from the edge.
+    @include compact {
+        grid-template-columns: none;
+        grid-auto-flow: column;
+        grid-auto-columns: min(84%, 420px);
+        margin: 14px calc(var(--gutter) * -1) 0;
+        padding: 6px var(--gutter);
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        scroll-padding-inline: var(--gutter);
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+
+        > * {
+            scroll-snap-align: start;
+        }
+    }
+}
+
+// The first project large, the others stacked beside it
+.lead {
+    @include wide {
+        grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr);
+
+        > :first-child {
+            grid-row: span 2;
+        }
+    }
+}

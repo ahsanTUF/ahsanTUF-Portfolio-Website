@@ -1,0 +1,40 @@
+.list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+    margin-bottom: 24px;
+    list-style: none;
+
+    li {
+        display: flex;
+        gap: 4px;
+        border-left: 3px solid transparent;
+    }
+
+    select {
+        flex: none;
+        width: 78px;
+    }
+}
+
+.name {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-align: left;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.section .name {
+    cursor: grab;
+}
+
+.list .selected {
+    border-color: var(--g-neon);
+}
+
+.dragged,
+.hidden .name {
+    opacity: 0.4;
+}

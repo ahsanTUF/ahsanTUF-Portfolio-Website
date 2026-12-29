@@ -1,73 +1,43 @@
 import React from 'react';
 import styles from './About.module.scss';
-import GlitchText from '../Visuals/GlitchText';
-import HypeText from '../Visuals/HypeText';
-import Tape from '../Visuals/Tape';
-import Slime from '../Fx/Slime';
+import Heading from '../ui/Heading';
+import Section from '../ui/Section';
+import SpecSheet from '../ui/SpecSheet';
 
 const TOOLS = [
-    { label: 'To draw a man many times:', tools: 'Adobe Animate' },
-    { label: 'To make him explode:', tools: 'After Effects and Premiere Pro' },
-    { label: 'For the sound he makes:', tools: 'Ableton Live 12 Suite' },
-    { label: 'So you can control him:', tools: 'Unity' },
-    { label: 'So he can control himself:', tools: 'reinforcement learning' },
+    { label: 'Animation', value: 'Adobe Animate' },
+    { label: 'VFX and editing', value: 'After Effects, Premiere Pro' },
+    { label: 'Sound', value: 'Ableton Live 12 Suite' },
+    { label: 'Games', value: 'Unity' },
+    { label: 'AI', value: 'Reinforcement learning' },
 ];
 
-const About = () => {
-    return (
-        <section id="about" className={styles.aboutSection} data-solid>
-            <Slime reach={130} seed={6} />
+const About = ({ id, accent }) => (
+    <Section id={id} accent={accent}>
+        <Heading>WHO AM I?</Heading>
 
-            <GlitchText text="WHO AM I?" as="h2" className={styles.sectionTitle} slime="pink" />
+        <div className={styles.columns}>
+            <img
+                className={styles.portrait}
+                src="/assets/images/avatar.webp"
+                alt="ahsanTUF's avatar: a neon green painted bird with a lightning bolt on it"
+                width="404"
+                height="404"
+                loading="lazy"
+                decoding="async"
+            />
 
-            <div className={styles.columns}>
-                <div className={styles.bio}>
-                    <p>
-                        The green one in the picture is a bird. I am saying this first because he looks like a donkey, and
-                        I would like you to know it before you decide. I use him as my picture, so if you see him somewhere
-                        else on the internet then that is probably me, and you can say hello.
-                    </p>
-                    <p>
-                        I make visuals, sounds and games. For the visuals I sometimes use Adobe Animate, which works like
-                        this: you draw a person, and then you draw the same person again slightly to the left, and you
-                        keep doing that until he has walked somewhere. The man leaning on the wall on this website only
-                        has four drawings, so he can not walk anywhere, he can only breathe, and I think that is why he
-                        looks so tired.
-                    </p>
-                    <p>
-                        I also do reinforcement learning. For context, that is when you give a computer a point every time
-                        it does something right, and it begins to love the points so much that it will do the thing a
-                        million times and never ask what it was for. Nobody gave me points, but the community gave me the
-                        tools and the resources that I learned on, for free, and most of those people do not know that I
-                        exist, so I can not thank them one by one and I put my own things out for free instead. Some of
-                        them are on GitHub, and the link is at the bottom of the page with the other links.
-                    </p>
-                </div>
-
-                <figure className={styles.portrait}>
-                    <img
-                        src="/assets/images/avatar.webp"
-                        alt="ahsanTUF's avatar: a neon green painted bird with a lightning bolt on it"
-                        width="404"
-                        height="404"
-                        loading="lazy"
-                        decoding="async"
-                    />
-                    <figcaption>this is a bird</figcaption>
-                </figure>
+            <div className={styles.bio}>
+                <p>I'm ahsanTUF. I do motion graphics and VFX, produce music, and build games and tools.</p>
+                <p>I learned on things other people shared for free, so I share mine too. The code is on GitHub.</p>
             </div>
+        </div>
 
-            <div className={styles.columns}>
-                <div className={styles.tools}>
-                    {TOOLS.map(({ label, tools }) => <Tape key={label} label={label}>{tools}</Tape>)}
-                </div>
-                <div className={styles.skill}>
-                    <p>My skill level is</p>
-                    <HypeText>SUPER DUPER</HypeText>
-                </div>
-            </div>
-        </section>
-    );
-};
+        <div className={styles.garage}>
+            <SpecSheet rows={TOOLS} />
+            <p className={styles.skill}>Skill level <strong>SUPER DUPER</strong></p>
+        </div>
+    </Section>
+);
 
 export default About;

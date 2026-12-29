@@ -1,0 +1,53 @@
+@use '../../styles/tools' as *;
+
+// The drawing is square, but he only fills the middle of it. This box is him; the sprite
+// hangs out over its edges. His width follows from his height.
+.character {
+    --h: var(--character-size);
+    position: relative;
+    flex: none;
+    width: calc(var(--h) * 0.36);
+    height: calc(var(--h) * 0.94);
+    pointer-events: none;
+}
+
+.onWall {
+    position: fixed;
+    z-index: 10;
+    right: calc(var(--gutter) / 2);
+    bottom: 0;
+
+    @include compact {
+        display: none;
+    }
+}
+
+.inPage {
+    @include wide {
+        display: none;
+    }
+}
+
+// Four drawings side by side in one strip, held for 2 to 3 frames each at 12 fps.
+// To add drawings, extend the strip and update background-size and the keyframes.
+.sprite {
+    position: absolute;
+    top: calc(var(--h) * -0.06);
+    left: calc(var(--h) * -0.3);
+    width: var(--h);
+    height: var(--h);
+    background: url('/assets/images/npc-idle.webp') 0 0 / 400% 100% no-repeat;
+    animation: idle var(--character-speed) step-end infinite;
+}
+
+@keyframes idle {
+    0% { background-position-x: 0; }
+
+    16.667%,
+    66.667% { background-position-x: 33.333%; }
+
+    33.333%,
+    83.333% { background-position-x: 66.667%; }
+
+    50% { background-position-x: 100%; }
+}

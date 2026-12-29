@@ -6,8 +6,8 @@ Rules for anyone, human or AI, changing this codebase. The look is described in 
 
 1. **Small and robust.** Change as little as possible for the most effect. Edit files; don't rewrite them unless there is no smaller fix.
 2. **Diagnose first.** Find the root cause before changing anything. Don't replace an engine because one effect is slow.
-3. **Tweakable.** Colours, sizes, offsets and timings belong in `src/styles/variables.scss`, not inline in components.
-4. **Modular.** One job per component. An effect must be removable without breaking layout.
+3. **Tweakable.** Colours and shared sizes are settings in `src/look/schema.js`, not numbers inside components, so the Garage can change them.
+4. **Modular.** One job per component. An effect must be removable without breaking layout, so each one is a [layer](docs/ARCHITECTURE.md#how-it-works).
 5. **Always a working fallback.** Content must stay readable with every effect turned off.
 6. **Discuss big changes first.** Agree on the approach before adding a feature, a dependency or a new layout mechanism.
 
@@ -34,8 +34,8 @@ These are targets. For current measurements see the [roadmap](docs/ROADMAP.md).
 - **Animate `transform` and `opacity`.** Avoid animating `margin`, `width`, `filter` or `clip-path` on large elements.
 - **Never write a CSS variable to `<body>` or `:root` every frame.** It restyles every element that inherits it. Write it to the element that needs it.
 - **Stop what nobody can see.** Pause loops that are off-screen or in a hidden tab.
-- **Pause Protocol.** During a heavy layout transition, switch expensive effects off instead of animating both. `App.jsx` calls `pauseMotion()` while the menu slides. A static slide at 60 fps beats an animated one at 7.
-- **Never wait for the graphics card.** Compile shaders in the background (`isReady()` in `lib/gl.js`) and share contexts.
+- **Pause Protocol.** During a heavy layout transition, switch expensive effects off instead of animating both. A static slide at 60 fps beats an animated one at 7.
+- **Never wait for the graphics card.** Compile shaders in the background and share one WebGL context; browsers allow only a few.
 - **Ship web formats.** WOFF2 for fonts, WebP or AVIF for images. Source files (`.eps`, mockups) never go in `public/`, because everything there is deployed.
 
 ## Accessibility
@@ -49,10 +49,11 @@ These are targets. For current measurements see the [roadmap](docs/ROADMAP.md).
 
 ```bash
 npm run lint
+npm test
 npm run build
 ```
 
-Then look at the page at roughly 390, 900 and 1440 px wide, with the menu open and closed. Pushing to `master` may deploy to production, so use a branch for anything unfinished.
+Then look at the page at roughly 390, 900 and 1440 px wide, with the menu open and closed, and on a phone held sideways. Pushing to `master` may deploy to production, so use a branch for anything unfinished.
 
 Write commit messages in the imperative, one change per commit: `Fix NPC cropping on desktop`.
 
