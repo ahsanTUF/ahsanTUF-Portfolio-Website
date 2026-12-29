@@ -3,13 +3,13 @@
 // ==========================================
 
 $acid-green: #b0d227;
-$volcanic-orange: #42eb6d;
+$toxic-green: #42eb6d;
 $graffiti-teal: #4cd0d9;
 $hot-pink: #b71e51;
+$glitch-pink: #ff24da; // The pink in glitches and slime
 
 $bg-black: #050505;
 $bg-dark-grey: #121212;
-$bg-asphalt: #313232;
 
 // ==========================================
 //   USER CONFIGURATION CENTER
@@ -17,13 +17,18 @@ $bg-asphalt: #313232;
 // ==========================================
 
 // [FONTS]
-// Options: 'Rubik Glitch', 'Protest Guerrilla', 'VT323', 'Rajdhani', 'Share Tech Mono'
-$config-hero-font: 'Rubik Glitch', sans-serif; // Main Titles
+// Options: 'Protest Guerrilla', 'VT323', 'Rajdhani', 'Rubik Wet Paint', 'Sedgwick Ave Display'
+$config-hero-font: 'Rubik Wet Paint', sans-serif; // Main Titles. The glitching is painted on, so the letters start clean
 $config-subheading-font: 'Protest Guerrilla', sans-serif; // Subheaders / Links
 $config-graffiti-font: 'VT323', cursive; // "I also like..." / Decors
 $config-body-font: 'Rajdhani', sans-serif; // Paragraphs
 $config-code-font: 'VT323', monospace; // Terminal Code
-$config-button-font: 'Protest Guerrilla', sans-serif; // Buttons
+$font-drip: 'Rubik Wet Paint', sans-serif; // Melting lettering
+$font-spray: 'Sedgwick Ave Display', cursive; // Handwriting
+$hype-size: 4.6rem; // SUPER DUPER
+
+// [PORTFOLIO PANELS]
+$datamosh-height: 340px; // Work-in-progress panel
 
 // [SIZES & COLORS]
 $hero-font-size: 5rem;
@@ -31,8 +36,6 @@ $hero-text-color: #ffffff;
 $hero-shadow-color-1: $acid-green; // Shadow for "REASON" (Green shadow on White text = Pop)
 $hero-shadow-color-2: #000000; // Shadow for "TO EXIST" (Black shadow on Green text = Contrast)
 
-$tag-font-size: 1.2rem;
-$tag-text-color: #000000;
 //$tag-bg-color:   $graffiti-teal; // Use palette directly if needed
 
 $shadow-teal-deep: #0b474b; // Manual dark teal for About section
@@ -52,7 +55,7 @@ $content-top-offset: 0px; // Reset to 0 (App container handles padding)
 $menu-width: 350px; // Width of the side navigation
 
 // Scroll Offset (Controls how much the link scrolls down to avoid hiding behind header)
-$scroll-offset: 120px;
+$scroll-offset: 160px;
 
 // Home Section Text
 $home-max-text-width: 100ch; // Width of the manifesto text (Higher = wider)
@@ -65,7 +68,6 @@ $home-text-gap: 20px; // Gap between paragraphs
 $mobile-header-height: 70px;
 $mobile-logo-size: 2.2rem;
 $mobile-scale-factor: 0.4; // Global Text "Shrink Ray" (0.5 = 50% size)
-$mobile-body-font-size: 0.7rem; // Paragraph text size on phones
 $mobile-ticker-size: 0.6rem; // Ticker text size
 
 // ==========================================
@@ -79,32 +81,10 @@ $npc-gutter: 36vh; // Space kept clear of content beside the NPC
 //   PORTFOLIO CONFIGURATION (TWEAK HERE)
 // ==========================================
 // Main "PORTFOLIO" Header
-$portfolio-header-color: #ffffff;
-$portfolio-header-size: 6rem;
 $portfolio-header-shadow: $acid-green;
 
 // Category Headers ("3D ART", "VFX")
-$portfolio-category-color: #ffffff;
-$portfolio-category-shadow: #000000;
-$portfolio-category-size: 4rem;
 
-// Glitch Layers (The "Ghost" text colors) -- RGB Split Effect
-$portfolio-glitch-1: #4dd9db; // Cyan
-$portfolio-glitch-2: #ff24da; // Magenta
-
-// Glitch Separation (Distance)
-$glitch-offset-1: 3px;
-$glitch-offset-2: -3px;
-
-// Portfolio Card Scaling
-$card-scale-factor: 0.8; // 30% smaller (1.0 = Original size)
-// ==========================================
-//   GLITCH FX CONFIGURATION (THE "DRIP")
-// ==========================================
-$glitch-color-1: #4dd9db; // Cyan (The "Ghost" Left)
-$glitch-color-2: #ff24da; // Magenta (The "Ghost" Right)
-$glitch-dist-1: var(--glitch-amount, 3px);
-$glitch-dist-2: calc(var(--glitch-amount, 3px) * -1);
 
 // ==========================================
 //   MASTER CONTROL DASHBOARD (THE HIERARCHY)
@@ -120,7 +100,7 @@ $about-header-margin-desktop: 60px;
 $about-header-margin-mobile: 30px;
 $about-shadow-color: $shadow-teal-deep;
 
-// --- 2. CONTACT SECTION HEADER ("ESTABLISH LINK") ---
+// --- 2. CONTACT SECTION HEADER ("TALK TO ME") ---
 $contact-header-font: $config-hero-font;
 $contact-header-color: #fbffdf;
 $contact-header-size-desktop: 5rem;
@@ -168,7 +148,6 @@ $tag-size: 1.5rem;
 $tag-color: #000000;
 
 // --- 8. BODY TEXT (General Paragraphs) ---
-$body-font: $config-body-font;
 $body-color: $text-main;
 $body-size-desktop: 1.2rem;
 $body-size-mobile: 1.0rem;
@@ -178,23 +157,18 @@ $body-line-height: 1.6;
 $nav-font: $config-subheading-font;
 $nav-color: $text-main;
 $nav-size-desktop: 2.5rem;
-$nav-size-mobile: 0.8rem;
 
 // --- 10. 3D TEXT SETTINGS (Shadow Depth & Colors) ---
 $text-3d-depth-desktop: 5px; // Thickness of 3D effect on Desktop
 $text-3d-depth-mobile: 2px; // Thickness on Mobile
-$h2-shadow-color: $shadow-teal-deep; // Deprecated
-$h3-shadow-color: #000000; // Deprecated
 
 // --- 11. FONT ROLES (Base Defaults) ---
 // [HOW TO CHANGE FONTS]
 // Replace variable below with:
-// $config-hero-font ('Rubik Glitch'), $config-subheading-font ('Protest Guerrilla'),
+// $config-hero-font ('Rubik Wet Paint'), $config-subheading-font ('Protest Guerrilla'),
 // $config-body-font ('Rajdhani'), $config-graffiti-font ('VT323')
 // OR type: 'Arial', sans-serif;
 $font-hero: $config-hero-font;
-$font-header: $config-hero-font;
-$font-subheader: $config-body-font;
 $font-body-text: $config-body-font;
 $font-nav: $config-subheading-font;
 $font-graffiti: $config-graffiti-font;
@@ -205,32 +179,7 @@ $font-graffiti: $config-graffiti-font;
 
 // Typography Maps (Remapped to New Hierarchy)
 $font-display: $font-hero; // Was $config-hero-font
-$font-subheading: $font-header; // Was $config-subheading-font
 $font-graffiti: $config-graffiti-font;
 $font-body: $font-body-text; // Was $config-body-font
 $font-code: $config-code-font;
 $font-button: $font-nav; // Was $config-button-font
-
-// Glitch Animation Mixin
-// Glitch Animation Mixin
-@mixin hover-glitch {
-    animation: glitch-anim 0.3s cubic-bezier(.25, .46, .45, .94) both infinite;
-}
-
-// --- 12. CUSTOM CURSOR ---
-$cursor-size: 20px;
-$cursor-color: $graffiti-teal;
-$cursor-mix-blend: difference;
-$cursor-hover-scale: 2.0;
-$cursor-click-scale: 0.8;
-
-// Liquid Distortion Mixin
-@mixin liquid-melt-hover {
-    transition: filter 0.3s ease;
-
-    @media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
-        &:hover {
-            filter: url(#liquid-melt);
-        }
-    }
-}

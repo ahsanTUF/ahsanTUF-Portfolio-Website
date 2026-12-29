@@ -1,37 +1,55 @@
 @use 'variables' as *;
 
-// Import Fonts (Google Fonts)
-@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500;700&display=swap');
-
-// Navigation / Buttons
+// Self-hosted, Latin only. Licenses: public/assets/fonts/licenses/
 @font-face {
     font-family: 'Protest Guerrilla';
-    src: url('/assets/fonts/ProtestGuerrilla-Regular.ttf') format('truetype');
-    font-weight: normal;
-    font-style: normal;
+    src: url('/assets/fonts/ProtestGuerrilla.woff2') format('woff2');
+    font-weight: 400;
+    font-display: swap;
 }
 
-// Code / Terminal
+@font-face {
+    font-family: 'Rubik Wet Paint';
+    src: url('/assets/fonts/RubikWetPaint.woff2') format('woff2');
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Rajdhani';
+    src: url('/assets/fonts/Rajdhani-500.woff2') format('woff2');
+    font-weight: 500;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Rajdhani';
+    src: url('/assets/fonts/Rajdhani-700.woff2') format('woff2');
+    font-weight: 700;
+    font-display: swap;
+}
+
 @font-face {
     font-family: 'VT323';
-    src: url('/assets/fonts/VT323-Regular.ttf') format('truetype');
-    font-weight: normal;
-    font-style: normal;
+    src: url('/assets/fonts/VT323.woff2') format('woff2');
+    font-weight: 400;
+    font-display: swap;
 }
 
 @font-face {
-    font-family: 'Share Tech Mono';
-    src: url('/assets/fonts/ShareTechMono-Regular.ttf') format('truetype');
-    font-weight: normal;
-    font-style: normal;
+    font-family: 'Sedgwick Ave Display';
+    src: url('/assets/fonts/SedgwickAveDisplay.woff2') format('woff2');
+    font-weight: 400;
+    font-display: swap;
 }
 
-// Main headings
+// Only the Japanese characters the site uses. For new ones, rebuild the subset.
 @font-face {
-    font-family: 'Rubik Glitch';
-    src: url('/assets/fonts/RubikGlitch-Regular.ttf') format('truetype');
-    font-weight: normal;
-    font-style: normal;
+    font-family: 'DotGothic16';
+    src: url('/assets/fonts/DotGothic16-subset.woff2') format('woff2');
+    font-weight: 400;
+    font-display: swap;
+    unicode-range: U+3000-30FF, U+4E00-9FFF, U+FF00-FFEF;
 }
 
 * {
@@ -48,6 +66,11 @@
     *::after {
         cursor: none !important;
     }
+
+    dialog,
+    dialog * {
+        cursor: auto !important;
+    }
 }
 
 :focus-visible {
@@ -58,13 +81,17 @@
 
 html {
     scroll-behavior: smooth;
-    scroll-behavior: smooth;
     scroll-padding-top: $scroll-offset; // Use Config for navigation offset
 
     // Firefox Scrollbar Support
     scrollbar-width: thin;
-    scrollbar-color: $volcanic-orange $bg-black;
+    scrollbar-color: $toxic-green $bg-black;
 
+}
+
+// Sections with slime along the top stop right under the header
+[data-solid] {
+    scroll-margin-top: $header-height - $scroll-offset;
 }
 
 body {
@@ -78,6 +105,11 @@ body {
     -webkit-font-smoothing: antialiased;
 }
 
+// The page stays put behind an open project
+html:has(dialog[open]) {
+    overflow: hidden;
+}
+
 // Custom Scrollbar
 ::-webkit-scrollbar {
     width: 6px;
@@ -88,127 +120,8 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-    background: $volcanic-orange;
+    background: $toxic-green;
     border-radius: 2px;
-}
-
-// Utility Classes
-// Utility Classes
-.glitch-text {
-    font-family: $font-display;
-    position: relative;
-    display: inline-block;
-    color: inherit; // Ensure it takes the parent color (White/Green)
-    z-index: 1; // Main Text on TOP
-
-    &::before,
-    &::after {
-        content: attr(data-text);
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background: transparent;
-        z-index: -1; // Glitch Layers BEHIND
-    }
-
-    // OPTIMIZATION: LOD Scaling (Level of Detail)
-    // If parent is resizing (sidebar slide), KILL the expensive effects
-    .resizing &::before,
-    .resizing &::after {
-        display: none !important; // 0 renders
-        animation: none !important; // 0 calculations
-    }
-
-    // Off-screen headings don't animate (class set by TextureOverlay)
-    &.glitch-idle::before,
-    &.glitch-idle::after {
-        display: none;
-    }
-
-    // Layer 1: The Cyan/Green Shift
-    &::before {
-        left: $glitch-dist-1;
-        text-shadow: -1px 0 rgba($glitch-color-1, 0.7); // 70% opacity for better blending
-        color: var(--glitch-c1, $glitch-color-1); // Default to Cyan
-        clip-path: inset(0 0 0 0);
-        animation: glitch-anim-1 2.5s infinite linear alternate-reverse;
-    }
-
-    // Layer 2: The Pink/Red Shift
-    &::after {
-        left: $glitch-dist-2;
-        text-shadow: -1px 0 rgba($glitch-color-2, 0.7);
-        color: var(--glitch-c2, $glitch-color-2); // Default to Magenta
-        clip-path: inset(0 0 0 0);
-        animation: glitch-anim-2 3s infinite linear alternate-reverse;
-    }
-}
-
-// Glitch Keyframes
-@keyframes glitch-anim-1 {
-    0% {
-        clip-path: inset(20% 0 80% 0);
-    }
-
-    20% {
-        clip-path: inset(60% 0 10% 0);
-    }
-
-    40% {
-        clip-path: inset(40% 0 50% 0);
-    }
-
-    60% {
-        clip-path: inset(80% 0 5% 0);
-    }
-
-    80% {
-        clip-path: inset(10% 0 70% 0);
-    }
-
-    100% {
-        clip-path: inset(30% 0 20% 0);
-    }
-}
-
-@keyframes glitch-anim-2 {
-    0% {
-        clip-path: inset(10% 0 60% 0);
-    }
-
-    20% {
-        clip-path: inset(30% 0 20% 0);
-    }
-
-    40% {
-        clip-path: inset(70% 0 10% 0);
-    }
-
-    60% {
-        clip-path: inset(20% 0 50% 0);
-    }
-
-    80% {
-        clip-path: inset(60% 0 20% 0);
-    }
-
-    100% {
-        clip-path: inset(5% 0 80% 0);
-    }
-}
-
-// ==========================================
-//   LIQUID / DISTORTION UTILITIES
-// ==========================================
-
-.liquid-melt-hover {
-    @include liquid-melt-hover;
-}
-
-.gooey-filter {
-    filter: url(#gooey);
 }
 
 // ==========================================
@@ -224,16 +137,5 @@ body {
     *::after {
         animation: none !important;
         transition: none !important;
-    }
-
-    // Without its animation the ghost text would sit still on top of itself
-    .glitch-text::before,
-    .glitch-text::after {
-        display: none;
-    }
-
-    .liquid-melt-hover,
-    .liquid-melt-hover:hover {
-        filter: none;
     }
 }

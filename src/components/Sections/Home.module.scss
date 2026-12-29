@@ -63,11 +63,6 @@
     margin-bottom: 30px; // Condense vertical space
     position: relative;
 
-    // UNIFIED LIQUID DISTORTION
-    // Applying to the wrapper ensures the whole block melts together
-    @include liquid-melt-hover;
-
-
     @media (max-width: 1024px) {
         white-space: normal;
         text-align: left;
@@ -107,9 +102,6 @@
 
             // Minimal shadow for contrast, no clashing colors
             text-shadow: $text-3d-depth-desktop $text-3d-depth-desktop 0px $hero-shadow-color-2;
-
-            // LIQUID DISTORTION (Dynamic)
-            @include liquid-melt-hover;
         }
     }
 }
@@ -128,14 +120,14 @@
 
 
     // Positioning
-    border-left: 4px solid $volcanic-orange;
+    border-left: 4px solid $toxic-green;
     padding-left: 25px;
     margin-top: $manifesto-margin-top;
 
     // Dynamic Width: Allows text to flow "over" NPC's feet if NPC is far right
     max-width: $home-max-text-width; // Use config (Wider)
 
-    background: linear-gradient(90deg, rgba(0, 0, 0, 0.8) 0%, transparent 100%);
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0.88) 55%, transparent 100%);
     padding-top: 15px;
     padding-bottom: 15px;
 
@@ -158,35 +150,6 @@
     }
 }
 
-// Fixed Graffiti Tag Clipping
-.graffitiTag {
-    margin-top: 10px; // Reduced from 25px to fix the 'gap'
-    font-family: $tag-font;
-    font-size: $tag-size;
-    color: $tag-color;
-    transform: rotate(-2deg);
-    display: inline-block;
-
-    // Increased padding to prevent clip-path from cutting text
-    padding: 10px 25px;
-
-    background: $graffiti-teal;
-    border: 2px solid #fff;
-    box-shadow: 4px 4px 0px rgba(0, 0, 0, 0.8);
-
-    // Relaxed clip-path (less aggressive cut)
-    clip-path: polygon(0% 0%, 100% 2%, 98% 100%, 2% 95%);
-
-    white-space: nowrap; // Ensure it stays on one line
-
-    @media (max-width: 768px) {
-        white-space: normal; // Allow wrapping
-        max-width: 100%;
-        font-size: 1rem;
-        transform: rotate(-1deg); // Less rotation to avoid edge clip
-        padding: 5px 15px;
-    }
-}
 
 // Mobile Override for Paragraph Text
 @media (max-width: 768px) {

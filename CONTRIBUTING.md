@@ -34,7 +34,8 @@ These are targets. For current measurements see the [roadmap](docs/ROADMAP.md).
 - **Animate `transform` and `opacity`.** Avoid animating `margin`, `width`, `filter` or `clip-path` on large elements.
 - **Never write a CSS variable to `<body>` or `:root` every frame.** It restyles every element that inherits it. Write it to the element that needs it.
 - **Stop what nobody can see.** Pause loops that are off-screen or in a hidden tab.
-- **Pause Protocol.** During a heavy layout transition, switch expensive effects off instead of animating both. `App.jsx` adds a `resizing` class to `<main>`; effects opt in with a `.resizing &` rule. A static slide at 60 fps beats an animated one at 7.
+- **Pause Protocol.** During a heavy layout transition, switch expensive effects off instead of animating both. `App.jsx` calls `pauseMotion()` while the menu slides. A static slide at 60 fps beats an animated one at 7.
+- **Never wait for the graphics card.** Compile shaders in the background (`isReady()` in `lib/gl.js`) and share contexts.
 - **Ship web formats.** WOFF2 for fonts, WebP or AVIF for images. Source files (`.eps`, mockups) never go in `public/`, because everything there is deployed.
 
 ## Accessibility

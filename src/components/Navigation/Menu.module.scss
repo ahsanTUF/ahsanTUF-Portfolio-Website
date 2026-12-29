@@ -33,13 +33,33 @@
         pointer-events: none;
     }
 
-    // Framer Motion owns `transform` here. Adding a CSS transition makes the two fight.
+    // Closed: off-screen. Links slide in one after another when it opens.
+    transform: translateX(-100%);
+    visibility: hidden;
+    transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94), visibility 0s 0.3s;
+
+    &.open {
+        transform: none;
+        visibility: visible;
+        transition-delay: 0s;
+
+        .menuItem {
+            opacity: 1;
+            transform: none;
+
+            @for $i from 1 through 4 {
+                &:nth-child(#{$i}) {
+                    transition-delay: #{0.05s + $i * 0.05s};
+                }
+            }
+        }
+    }
 }
 
 .menuList {
     list-style: none;
     margin: 0;
-    padding: 120px 30px 40px; // Top clears the fixed header (105px + buffer)
+    padding: 175px 30px 40px; // Top clears the fixed header and its slime
     display: flex;
     flex-direction: column;
     gap: 25px;
@@ -71,10 +91,33 @@
     }
 }
 
+.menuItem {
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: opacity 0.2s, transform 0.2s;
+}
+
+// Animates to the height of its content
+.subMenuWrap {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    visibility: hidden;
+    transition: grid-template-rows 0.3s, opacity 0.3s, margin 0.3s, visibility 0s 0.3s;
+
+    &.expanded {
+        grid-template-rows: 1fr;
+        margin-top: 15px;
+        opacity: 1;
+        visibility: inherit; // Stay hidden while the whole menu is closed
+        transition-delay: 0s;
+    }
+}
+
 // Sub-Menu (The Folder)
 .subMenu {
     list-style: none;
-    margin-top: 15px;
+    min-height: 0;
     padding-left: 30px; // Space for the tree branches
     border-left: 2px solid rgba($acid-green, 0.3); // Vertical Trunk
     overflow: hidden;
@@ -107,7 +150,7 @@
             // Hover indicator icon
             &::before {
                 content: '>';
-                color: $volcanic-orange;
+                color: $toxic-green;
                 font-size: 0.8em;
                 opacity: 0;
                 transform: translateX(-10px);

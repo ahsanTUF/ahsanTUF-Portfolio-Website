@@ -3,161 +3,105 @@
 
 .aboutSection {
     @include section-base;
-    background: $bg-black; // distinct from Portfolio's dark grey
+    padding-top: 160px; // Room for the slime
+    @include stage($glitch-pink, $graffiti-teal);
     color: $text-main;
-
-    // Background Grid
-    background-image:
-        linear-gradient(rgba($graffiti-teal, 0.05) 1px, transparent 1px),
-        linear-gradient(90deg, rgba($graffiti-teal, 0.05) 1px, transparent 1px);
-    background-size: 50px 50px;
 }
 
-.titleWrapper {
-    margin-bottom: 60px;
-    border-bottom: 4px solid $volcanic-orange;
-    display: inline-block;
-    padding-right: 50px;
-
-    .sectionTitle {
-        // Consuming Master Dashboard Variables
-        font-family: $about-header-font;
-        font-size: $about-header-size-desktop;
-        color: $about-header-color;
-        margin-bottom: $about-header-margin-desktop;
-        text-shadow: $text-3d-depth-desktop $text-3d-depth-desktop 0px $about-shadow-color;
-        text-transform: uppercase;
-        line-height: 1;
-
-        @media (max-width: 768px) {
-            font-size: $about-header-size-mobile;
-            margin-bottom: $about-header-margin-mobile;
-            text-shadow: $text-3d-depth-mobile $text-3d-depth-mobile 0px $about-shadow-color;
-        }
-    }
-}
-
-.contentContainer {
-    display: flex;
-    gap: 80px;
-    align-items: flex-start;
-    max-width: 1400px;
-    margin: 0 auto;
-
-    @media (max-width: 1024px) {
-        flex-direction: column;
-        gap: 40px;
-
-        // Fix Squishing: Force children to full width
-        .statsColumn,
-        .bioColumn {
-            width: 100%;
-            flex: none; // Disable flex shrinking logic
-        }
-    }
-}
-
-// "Stats" / Image side
-.statsColumn {
-    flex: 1;
-    position: relative;
-    border: 2px solid $text-dim;
-    padding: 20px;
-    background: rgba($bg-dark-grey, 0.8);
-
-    &::before {
-        content: '[CHARACTER_STATS]';
-        position: absolute;
-        top: -15px;
-        left: 20px;
-        background: $bg-black;
-        color: $text-dim;
-        font-family: $font-body;
-        padding: 0 10px;
-        font-weight: bold;
-    }
-}
-
-.profileImagePlaceholder {
-    width: 100%;
-    height: 400px;
-    background: #1a1a1a;
-    @include flex-center;
-    border: 1px dashed $acid-green;
-    color: $acid-green;
-    font-family: $font-code;
-    margin-bottom: 20px;
-    position: relative;
-
-    &::after {
-        content: '';
-        @include absolute-cover;
-        background: repeating-linear-gradient(0deg,
-                transparent,
-                transparent 1px,
-                rgba(0, 255, 0, 0.1) 3px);
-        pointer-events: none;
-    }
-}
-
-.statRow {
-    display: flex;
-    justify-content: space-between;
-    font-family: $font-code;
-    color: $text-dim;
-    margin-bottom: 10px;
-    border-bottom: 1px dotted rgba($text-dim, 0.3);
-    padding-bottom: 5px;
-
-    span:nth-child(2) {
-        color: $volcanic-orange;
-        font-weight: bold;
-    }
-}
-
-// Text content side
-.bioColumn {
-    flex: 2;
-}
-
-.bioText {
-    font-family: $font-body-text;
-    font-size: $body-size-desktop;
-    line-height: $body-line-height;
-    color: $body-color;
-    margin-bottom: 20px;
+.sectionTitle {
+    margin-bottom: $about-header-margin-desktop;
+    font-family: $about-header-font;
+    font-size: $about-header-size-desktop;
+    line-height: 1;
+    color: $about-header-color;
+    text-shadow: $text-3d-depth-desktop $text-3d-depth-desktop 0px $about-shadow-color;
 
     @media (max-width: 768px) {
+        margin-bottom: $about-header-margin-mobile;
+        font-size: $about-header-size-mobile;
+        text-shadow: $text-3d-depth-mobile $text-3d-depth-mobile 0px $about-shadow-color;
+    }
+}
+
+.columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+    gap: 30px 60px;
+    align-items: start;
+    max-width: 1400px;
+
+    & + & {
+        margin-top: 60px;
+    }
+
+    @media (max-width: 1100px) {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+// Same voice as the text on Home, so the same look
+.bio {
+    max-width: 75ch;
+    padding-left: 25px;
+    border-left: 4px solid $toxic-green;
+    font-size: $manifesto-size-desktop;
+    font-weight: 500;
+    line-height: $manifesto-line-height;
+
+    p + p {
+        margin-top: $home-text-gap;
+    }
+
+    @media (max-width: 768px) {
+        padding-left: 15px;
         font-size: $body-size-mobile;
     }
+}
 
-    b {
+.portrait {
+    justify-self: center;
+    width: min(100%, 404px); // The image's own size
+    transform: rotate(3deg);
+
+    img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border: 6px solid $text-main;
+        border-radius: 60px 10px 60px 10px;
+        box-shadow: 0 0 0 3px #000, 0 0 50px rgba($acid-green, 0.5);
+    }
+
+    figcaption {
+        margin-top: 4px;
+        font-family: $font-spray;
+        font-size: 2.4rem;
+        line-height: 1.2;
+        text-align: center;
         color: $acid-green;
+        transform: rotate(-5deg);
     }
 }
 
-.skillCloud {
+.tools {
     display: flex;
-    flex-wrap: wrap;
-    gap: 15px;
-    margin-top: 40px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+
+    > :nth-child(even) {
+        margin-left: 30px;
+        rotate: 3deg;
+        background: $acid-green;
+    }
 }
 
-.skillTag {
-    font-family: $font-graffiti;
-    font-size: 1.5rem;
-    padding: 5px 15px;
-    border: 2px solid $graffiti-teal;
-    color: $graffiti-teal;
-    background: rgba($bg-black, 0.5);
-    border-radius: 0; // Square edges
-    transition: all 0.2s;
-    cursor: default;
+.skill {
+    justify-self: center;
 
-    &:hover {
-        background: $graffiti-teal;
-        color: $bg-black;
-        transform: translateY(-5px);
-        box-shadow: 5px 5px 0px $volcanic-orange;
+    p {
+        font-family: $font-spray;
+        font-size: 2.4rem;
+        text-align: center;
     }
 }

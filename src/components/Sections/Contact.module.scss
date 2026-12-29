@@ -3,25 +3,14 @@
 
 .contactSection {
     @include section-base;
-    background: $bg-dark-grey;
+    @include stage($acid-green, $glitch-pink);
     color: $text-main;
-    border-top: 5px solid $acid-green; // Bold separator
-
-    // "Signal" Background
-    &::before {
-        content: '';
-        @include absolute-cover;
-        background-image: radial-gradient(#333 1px, transparent 1px);
-        background-size: 20px 20px;
-        opacity: 0.3;
-        pointer-events: none; // FIX: Allow clicks to pass through to content
-        z-index: 0;
-    }
+    padding-top: 160px; // Room for the slime
 }
 
 .titleWrapper {
     text-align: center;
-    margin-bottom: 80px;
+    margin-bottom: 10px;
 
     .sectionTitle {
         // Manual 3D text because it needs specific colors from variables
@@ -47,10 +36,9 @@
 .formContainer {
     max-width: 800px;
     margin: 0 auto;
-    background: rgba($bg-black, 0.9);
+    @include glass;
+    border-radius: 50px 12px 50px 12px;
     padding: 40px;
-    border: 1px solid $acid-green;
-    box-shadow: 10px 10px 0px rgba(0, 0, 0, 0.5);
     position: relative;
 
     @media (max-width: 768px) {
@@ -58,15 +46,11 @@
         margin: 0 20px;
     }
 
-    &::after {
-        content: 'SECURE_TRANSMISSION // v2.0';
-        position: absolute;
-        bottom: -25px;
-        right: 0;
-        font-family: $font-code;
-        color: $text-dim;
-        font-size: 0.9rem;
-    }
+}
+
+.intro {
+    margin-bottom: 30px;
+    font-size: $body-size-desktop;
 }
 
 .inputGroup {
@@ -75,35 +59,31 @@
 
     label {
         font-family: $font-code;
-        color: $volcanic-orange;
+        color: $toxic-green;
         display: block;
         margin-bottom: 10px;
-        font-size: 1.1rem;
+        font-size: 1.5rem;
     }
 
     input,
     textarea {
         width: 100%;
-        background: transparent;
-        border: none;
-        border-bottom: 2px solid $text-dim;
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        border-radius: 16px;
+        background: rgba(0, 0, 0, 0.45);
+        box-shadow: inset 0 3px 10px rgba(0, 0, 0, 0.7);
         color: $text-main;
         font-family: $font-body;
         font-size: 1.5rem;
-        padding: 10px 0;
+        padding: 10px 18px;
         transition: all 0.3s;
 
         &:focus {
             outline: none;
-            border-bottom-color: $acid-green;
-            background: rgba($acid-green, 0.05);
-            padding-left: 10px;
+            border-color: $acid-green;
+            box-shadow: inset 0 3px 10px rgba(0, 0, 0, 0.7), 0 0 0 2px $acid-green, 0 0 24px rgba($acid-green, 0.5);
         }
 
-        &::placeholder {
-            color: rgba($text-dim, 0.4);
-            font-style: italic;
-        }
     }
 
     textarea {
@@ -114,43 +94,40 @@
 
 .formStatus {
     margin-top: 20px;
-    min-height: 1.6em; // No jump when the message appears
+    min-height: 3.2em; // No jump when the message appears
     font-family: $font-code;
     font-size: 1.2rem;
-    color: $volcanic-orange;
+    color: $toxic-green;
 }
 
 .submitBtn {
-    background: $acid-green;
-    color: $bg-black;
-    font-family: $font-button; // Use configured font
-    font-size: $btn-font-size; // Use configured size
-    border: none;
-    padding: 15px 40px;
-    cursor: pointer;
-    text-transform: uppercase;
-    transition: all 0.2s;
+    @include gel;
     width: 100%;
     margin-top: 20px;
+    padding: 15px 40px;
+    font-family: $font-button;
+    font-size: $btn-font-size;
     letter-spacing: 2px;
-    clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+    transition: transform 0.15s steps(3, end);
 
     &:hover {
-        background: #fff;
-        transform: translateY(-2px);
-        box-shadow: 0 5px 15px rgba($acid-green, 0.4);
+        transform: scale(1.03) rotate(-0.6deg);
     }
 
     &:active {
         transform: translateY(1px);
     }
+
+    &:disabled {
+        opacity: 0.6;
+    }
 }
 
 .socialLinks {
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
-    gap: 40px;
-    margin-top: 80px;
+    gap: 20px 40px;
     margin-top: 80px;
     position: relative;
     z-index: 100; // FIX: Aggressive Z-Index to beat everything
@@ -161,7 +138,6 @@
     a {
         font-family: $social-links-font;
         font-size: $social-links-size;
-        color: $social-links-color;
         color: $social-links-color;
         text-decoration: none;
         transition: color 0.3s;

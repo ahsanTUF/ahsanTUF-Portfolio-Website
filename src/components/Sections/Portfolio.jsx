@@ -1,56 +1,43 @@
-import React from 'react';
+import React, { useCallback, useState } from 'react';
 import styles from './Portfolio.module.scss';
 import GlitchText from '../Visuals/GlitchText';
+import Slime from '../Fx/Slime';
+import ProjectCard from '../Projects/ProjectCard';
+import ProjectViewer from '../Projects/ProjectViewer';
+import DatamoshPanel from '../Datamosh/DatamoshPanel';
+import { CATEGORIES } from '../../data/projects';
 
 const Portfolio = () => {
+    const [openItem, setOpenItem] = useState(null);
+    const closeViewer = useCallback(() => setOpenItem(null), []);
+
     return (
-        <section id="portfolio" className={styles.portfolioSection}>
+        <section id="portfolio" className={styles.portfolioSection} data-solid>
+            <Slime reach={130} seed={2} />
             <div className={styles.divider}>
-                <span>// ARCHIVES_UNLOCKED</span>
+                <p>These are the things I have made so far, you can press any of them and it opens.</p>
             </div>
 
-            {/* MAIN HEADER */}
             <div className={styles.mainHeader}>
                 <GlitchText text="PORTFOLIO" as="h2" className={styles.mainTitle} />
             </div>
 
-            {/* 3D ART SECTION */}
-            <div id="3d" className={styles.category}>
-                <GlitchText text="3D ART" as="h3" className={styles.categoryTitle} />
-                <div className={styles.grid}>
-                    <div className={styles.card}>[FILE_CORRUPTED]</div>
-                    <div className={styles.card}>CYBER_SKULL.obj</div>
-                    <div className={styles.card}>ROBOT_ARM.blend</div>
+            {CATEGORIES.map(({ id, title, items, wip }) => (
+                <div key={id} id={id} className={styles.category}>
+                    <GlitchText text={title} as="h3" className={styles.categoryTitle} />
+                    {wip ? (
+                        <DatamoshPanel />
+                    ) : (
+                        <ul className={styles.grid}>
+                            {items.map((item) => (
+                                <ProjectCard key={item.title} item={item} onOpen={setOpenItem} />
+                            ))}
+                        </ul>
+                    )}
                 </div>
-            </div>
+            ))}
 
-            {/* VFX // MOTION */}
-            <div id="vfx" className={styles.category}>
-                <GlitchText text="VFX // MOTION" as="h3" className={styles.categoryTitle} />
-                <div className={styles.grid}>
-                    <div className={styles.card}>NEON_RAIN.mp4</div>
-                    <div className={styles.card}>GLITCH_INTRO.mov</div>
-                </div>
-            </div>
-
-            {/* SOUND DESIGN */}
-            <div id="sound" className={styles.category}>
-                <GlitchText text="SOUND DESIGN" as="h3" className={styles.categoryTitle} />
-                <div className={styles.grid}>
-                    <div className={styles.card}>BASS_DROP_01.wav</div>
-                    <div className={styles.card}>AMBIENCE_CYBER.mp3</div>
-                </div>
-            </div>
-
-            {/* GAME DEV */}
-            <div id="games" className={styles.category}>
-                <GlitchText text="GAME DEV" as="h3" className={styles.categoryTitle} />
-                <div className={styles.grid}>
-                    <div className={styles.card}>PROJECT_TITAN.exe</div>
-                    <div className={styles.card}>UNITY_PROTO_04</div>
-                </div>
-            </div>
-
+            <ProjectViewer item={openItem} onClose={closeViewer} />
         </section>
     );
 };

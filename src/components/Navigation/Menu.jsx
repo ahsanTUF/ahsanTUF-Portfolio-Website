@@ -1,13 +1,16 @@
 import React from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import styles from './Menu.module.scss';
+import { CATEGORIES } from '../../data/projects';
 
 const Menu = ({ isOpen, onClose }) => {
     const [isPortfolioOpen, setIsPortfolioOpen] = React.useState(false);
 
     React.useEffect(() => {
         if (!isOpen) return undefined;
-        const onKeyDown = (e) => e.key === 'Escape' && onClose();
+        const onKeyDown = (e) => {
+            // Escape closes an open project first
+            if (e.key === 'Escape' && !document.querySelector('dialog[open]')) onClose();
+        };
         document.addEventListener('keydown', onKeyDown);
         return () => document.removeEventListener('keydown', onKeyDown);
     }, [isOpen, onClose]);
@@ -17,84 +20,47 @@ const Menu = ({ isOpen, onClose }) => {
         if (e.target.closest('a') && window.matchMedia('(max-width: 768px)').matches) onClose();
     };
 
-    const sidebarVariants = {
-        closed: {
-            x: '-100%',
-            transition: { type: "spring", stiffness: 400, damping: 40 }
-        },
-        open: {
-            x: 0,
-            transition: { type: "spring", stiffness: 400, damping: 40, staggerChildren: 0.1, delayChildren: 0.2 }
-        }
-    };
-
-    const itemVariants = {
-        closed: { x: -20, opacity: 0 },
-        open: { x: 0, opacity: 1 }
-    };
-
-    const subMenuVariants = {
-        collapsed: { height: 0, opacity: 0 },
-        expanded: { height: 'auto', opacity: 1, transition: { duration: 0.3 } }
-    };
-
+    // `inert` keeps the hidden menu out of keyboard and screen reader order.
     return (
-        <AnimatePresence>
-            {isOpen && (
-                <motion.nav
-                    className={styles.menuContainer}
-                    initial="closed"
-                    animate="open"
-                    exit="closed"
-                    variants={sidebarVariants}
-                    aria-label="Main"
-                    onClick={handleClick}
-                >
-                    <ul className={styles.menuList}>
-                        <motion.li className={styles.menuItem} variants={itemVariants}>
-                            <a href="#home" className={styles.link}>HOME</a>
-                        </motion.li>
+        <nav
+            className={`${styles.menuContainer} ${isOpen ? styles.open : ''}`}
+            aria-label="Main"
+            inert={!isOpen}
+            onClick={handleClick}
+        >
+            <ul className={styles.menuList}>
+                <li className={styles.menuItem}>
+                    <a href="#home" className={styles.link}>HOME</a>
+                </li>
 
-                        {/* Portfolio Dropdown */}
-                        <motion.li className={styles.menuItem} variants={itemVariants}>
-                            <button
-                                type="button"
-                                className={styles.link}
-                                aria-expanded={isPortfolioOpen}
-                                onClick={() => setIsPortfolioOpen((open) => !open)}
-                            >
-                                PORTFOLIO {isPortfolioOpen ? '[-]' : '[+]'}
-                            </button>
+                <li className={styles.menuItem}>
+                    <button
+                        type="button"
+                        className={styles.link}
+                        aria-expanded={isPortfolioOpen}
+                        onClick={() => setIsPortfolioOpen((open) => !open)}
+                    >
+                        PORTFOLIO {isPortfolioOpen ? '[-]' : '[+]'}
+                    </button>
 
-                            <AnimatePresence>
-                                {isPortfolioOpen && (
-                                    <motion.ul
-                                        className={styles.subMenu}
-                                        initial="collapsed"
-                                        animate="expanded"
-                                        exit="collapsed"
-                                        variants={subMenuVariants}
-                                    >
-                                        <li><a href="#3d">3D ART</a></li>
-                                        <li><a href="#vfx">VFX // MOTION</a></li>
-                                        <li><a href="#sound">SOUND DESIGN</a></li>
-                                        <li><a href="#games">GAME DEV</a></li>
-                                    </motion.ul>
-                                )}
-                            </AnimatePresence>
-                        </motion.li>
+                    <div className={`${styles.subMenuWrap} ${isPortfolioOpen ? styles.expanded : ''}`} inert={!isPortfolioOpen}>
+                        <ul className={styles.subMenu}>
+                            {CATEGORIES.map(({ id, title }) => (
+                                <li key={id}><a href={`#${id}`}>{title}</a></li>
+                            ))}
+                        </ul>
+                    </div>
+                </li>
 
-                        <motion.li className={styles.menuItem} variants={itemVariants}>
-                            <a href="#about" className={styles.link}>ABOUT</a>
-                        </motion.li>
+                <li className={styles.menuItem}>
+                    <a href="#about" className={styles.link}>ABOUT</a>
+                </li>
 
-                        <motion.li className={styles.menuItem} variants={itemVariants}>
-                            <a href="#contact" className={styles.link}>CONTACT</a>
-                        </motion.li>
-                    </ul>
-                </motion.nav>
-            )}
-        </AnimatePresence>
+                <li className={styles.menuItem}>
+                    <a href="#contact" className={styles.link}>CONTACT</a>
+                </li>
+            </ul>
+        </nav>
     );
 };
 

@@ -4,11 +4,9 @@ A Shibuya-punk, Y2K-glitch portfolio for visuals, sound and games. It aims to fe
 
 **Live:** [ahsantuf-portfolio.vercel.app](https://ahsantuf-portfolio.vercel.app)
 
-> **Status: work in progress.** The shell and visual style exist. Portfolio pieces, the contact form and social links are still placeholders. See the [roadmap](docs/ROADMAP.md).
+> **Status: work in progress.** 3D work and more projects are on the way. See the [roadmap](docs/ROADMAP.md).
 
-![Target mockup](docs/art/ref-mockup.png)
-
-*Target look, not a screenshot of the current site.*
+![Home page: slime-covered headline, a glass planet over a pixel city, graffiti, and the ahsanTUF character](public/social-preview.jpg)
 
 ## Stack
 
@@ -17,7 +15,7 @@ A Shibuya-punk, Y2K-glitch portfolio for visuals, sound and games. It aims to fe
 | UI | React 19 |
 | Build | Vite 7 |
 | Styling | SCSS Modules, with shared settings in `src/styles/variables.scss` |
-| Motion | CSS keyframes and transitions; Framer Motion for the menu |
+| Motion | 2D canvases at 12 fps on one shared clock, small WebGL shaders for sky, slime and datamoshing, CSS |
 | Hosting | Vercel |
 
 ## Run it locally
@@ -38,6 +36,16 @@ npm run dev
 | `npm run preview` | Serve the production build |
 | `npm run lint` | ESLint |
 
+## Change the content
+
+| To change | Edit |
+| :-- | :-- |
+| Projects and categories | `src/data/projects.js` |
+| Social links, contact form key | `src/config.js` |
+| Colours, sizes, fonts | `src/styles/variables.scss` |
+| News ticker | `src/data/ticker.js` |
+| Graffiti on the wall | `src/components/PixelWorld/graffiti.js` |
+
 ## Documentation
 
 - [Contributing](CONTRIBUTING.md): coding rules, performance budget, checks
@@ -49,4 +57,4 @@ npm run dev
 
 ## License
 
-Source code is [MIT](LICENSE). The license does **not** cover the artwork, the character, the ahsanTUF name and logo, or third-party fonts and textures, which stay under their owners' terms.
+Source code is [MIT](LICENSE). The license does **not** cover the videos, music, covers, artwork, the character, the ahsanTUF name and logo, or third-party fonts and textures, which stay under their owners' terms.

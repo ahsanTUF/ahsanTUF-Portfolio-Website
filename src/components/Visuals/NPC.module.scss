@@ -1,31 +1,7 @@
 @use '../../styles/variables' as *;
 
-// ==========================================
-// NPC SHADOW VISUALS (TWEAK HERE)
-// ==========================================
-
-// 1. WALL SHADOW (Behind character, on the wall)
-// 8 o'clock angle: Negative X (Left), Positive Y (Down)
+// Shadow on the wall behind him: left and down
 $wall-shadow: -30px 30px 10px rgba(0, 0, 0, 0.8);
-
-// 2. FLOOR SHADOW
-$floor-shadow-opacity: 0.9;
-$floor-shadow-blur: 5px;
-$floor-skew-x: -35deg;
-$floor-scale-y: -0.5;
-$floor-offset-x: -90px;
-$floor-offset-y: 50px;
-
-// 3. LIGHTING (Underground Basement Cafe Vibe)
-// Warm Tungsten / Amber tones, much darker
-$beam-color-core: rgba(255, 180, 50, 0.08); // Warm Amber, very transparent
-$beam-color-edge: rgba(255, 140, 0, 0.02); // Fades to Orange
-$beam-width: 1000px;
-$beam-length: 150vh;
-
-// ==========================================
-
-// ==========================================
 
 // Pinned to the right edge on every section. Content stays clear of him through
 // $npc-gutter on .mainContent. The character fills only the middle of his square
@@ -49,96 +25,65 @@ $beam-length: 150vh;
     }
 }
 
-// "Ceiling Lamp" Spot (Not a global wash)
-.lightBeam {
-    position: fixed;
-    top: -30%;
-    left: 50%; // Positioned more over the NPC/Corner area
-    transform: translateX(-50%);
-    width: $beam-width;
-    height: $beam-length;
+// The part of the square image he actually fills. His effects explode from here.
+.figure {
+    position: absolute;
+    inset: 6% 34% 0 30%;
+    isolation: isolate;
+    border: 0;
+    background: none;
+    pointer-events: auto;
+}
 
-    // Conical shape (Spotlight)
-    background: radial-gradient(ellipse at top,
-            rgba(255, 200, 100, 0.15) 0%, // Bulb source
-            $beam-color-core 20%, // Falloff
-            transparent 100% // Darkness
-        );
+// Four drawings side by side in one strip, held for 2 to 3 frames each at 12 fps.
+// To add drawings, extend the strip and update background-size and the keyframes.
+.npcSprite {
+    position: relative; // In front of the effects
+    width: 100%;
+    height: 100%;
+    background: url('/assets/images/npc-idle.webp') 0 0 / 400% 100% no-repeat;
+    filter: drop-shadow($wall-shadow);
+    animation: npc-idle 1.5s step-end infinite;
+}
 
-    filter: blur(50px);
-    z-index: 40; // Behind NPC
-    pointer-events: none;
-    mix-blend-mode: screen; // Kept for glow, but opacity is much lower now
+// Colours split off him while his wings are out
+.powered .npcSprite {
+    animation: npc-idle 0.7s step-end infinite, npc-power 0.42s step-end infinite;
+}
 
-    // Floor Reflection (Subtle pool of light)
-    &::after {
-        content: '';
-        position: absolute;
-        bottom: 10%;
-        left: 20%;
-        width: 60%;
-        height: 15vh;
-        background: radial-gradient(closest-side,
-                rgba(255, 180, 50, 0.1) 0%,
-                transparent 100%);
-        filter: blur(20px);
+@keyframes npc-power {
+    0% {
+        filter: drop-shadow(9px 0 0 $glitch-pink) drop-shadow(-9px 0 0 $graffiti-teal);
+        transform: translateY(-10px);
+    }
+
+    33% {
+        filter: drop-shadow(-5px 4px 0 $glitch-pink) drop-shadow(6px -4px 0 $acid-green);
+        transform: translateY(-16px) rotate(-1deg);
+    }
+
+    66% {
+        filter: drop-shadow(4px -6px 0 $graffiti-teal) drop-shadow(-7px 3px 0 $glitch-pink);
+        transform: translateY(-12px) rotate(0.7deg);
     }
 }
 
-// The Real Character
-.npcSprite {
-    height: 100%;
-    width: auto;
-    object-fit: contain;
-    z-index: 3; // Middle Layer
-    will-change: transform;
+@keyframes npc-idle {
+    0% {
+        background-position-x: 0;
+    }
 
-    // Apply Wall Shadow
-    filter: drop-shadow($wall-shadow);
-}
+    16.667%,
+    66.667% {
+        background-position-x: 33.333%;
+    }
 
-// Illumination Overlay (Basement Mood)
-.characterOverlay {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 4;
-    pointer-events: none;
+    33.333%,
+    83.333% {
+        background-position-x: 66.667%;
+    }
 
-    // "Underground" Gradient
-    // Top: Warm light from ceiling lamp
-    // Bottom: Dark shadows from floor
-    background: linear-gradient(160deg,
-            rgba(255, 200, 150, 0.2) 0%, // Warm Highlight (Head)
-            rgba(0, 0, 0, 0) 40%, // Neutral Body
-            rgba(0, 0, 0, 0.6) 100% // Dark Footer (Shadows)
-        );
-
-    // Soft Light adds contrast and color grading without "Whitewashing"
-    mix-blend-mode: soft-light;
-
-    mask-size: contain;
-    -webkit-mask-size: contain;
-    mask-repeat: no-repeat;
-    -webkit-mask-repeat: no-repeat;
-    mask-position: bottom center;
-    -webkit-mask-position: bottom center;
-}
-
-// The Cast Shadow
-.npcShadow {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    height: 100%;
-    width: auto;
-    z-index: 2; // Bottom Layer
-    opacity: $floor-shadow-opacity;
-
-    filter: brightness(0) blur($floor-shadow-blur);
-    transform-origin: bottom center;
-    transform:
-        translateX($floor-offset-x) translateY($floor-offset-y) scaleY($floor-scale-y) skewX($floor-skew-x);
+    50% {
+        background-position-x: 100%;
+    }
 }

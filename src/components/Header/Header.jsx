@@ -1,5 +1,9 @@
 import React from 'react';
 import styles from './Header.module.scss';
+import Slime from '../Fx/Slime';
+import { TICKER } from '../../data/ticker';
+
+const NEWS = TICKER.join(' /// ');
 
 const Header = ({ toggleMenu, isMenuOpen }) => {
     return (
@@ -27,12 +31,14 @@ const Header = ({ toggleMenu, isMenuOpen }) => {
             <div className={styles.tickerContainer}>
                 <div className={styles.tickerWrapper}>
                     <div className={styles.tickerContent}>
-                        <span>速報: 新しいプロジェクトが進行中。ストリートアートとデジタルの融合。 NFSアンバウンドのエネルギー。 Shibuya パンクの魂。 // WELCOME TO THE UNDERGROUND // SYSTEM ONLINE // </span>
-                        <span>速報: 新しいプロジェクトが進行中。ストリートアートとデジタルの融合。 NFSアンバウンドのエネルギー。 Shibuya パンクの魂。 // WELCOME TO THE UNDERGROUND // SYSTEM ONLINE // </span>
+                        <span>{NEWS}</span>
+                        <span aria-hidden="true">{NEWS}</span>
                     </div>
                 </div>
                 <div className={styles.scanlineOverlay}></div>
             </div>
+
+            <Slime className={styles.slime} reach={100} seed={9} />
         </header>
     );
 };

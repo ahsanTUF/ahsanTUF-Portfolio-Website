@@ -11,7 +11,8 @@ const CustomCursor = () => {
 
     useEffect(() => {
         const onMouseMove = (e) => {
-            setHidden(false);
+            // Projects open above everything, so the normal cursor takes over there
+            setHidden(Boolean(e.target.closest?.('dialog, iframe')));
             if (cursorRef.current) {
                 // Direct 1:1 mapping
                 cursorRef.current.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
@@ -33,7 +34,7 @@ const CustomCursor = () => {
             // ROBUST CSS MODULE targeting: Check for 'mainTitle', 'sectionTitle', 'card', 'socialLinks' in the CLASS STRING of potential parents.
             // We also check if the parent has the class, covering the case where the target is inside a wrapper.
 
-            const isInteractive = target.closest('a, button, input, textarea, .interactive, [class*="mainTitle"], [class*="sectionTitle"], [class*="card"], [class*="socialLinks"]');
+            const isInteractive = target.closest('a, button, input, textarea, .interactive, [class*="mainTitle"], [class*="sectionTitle"], [class*="panel"], [class*="socialLinks"]');
             setHovered(!!isInteractive);
         };
 

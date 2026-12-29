@@ -3,9 +3,6 @@
 .appContainer {
     min-height: 100vh;
     position: relative;
-    background-image:
-        radial-gradient(circle at 50% 50%, rgba($volcanic-orange, 0.05) 0%, transparent 60%),
-        linear-gradient(to bottom, #000 0%, transparent 100%);
     overflow-x: clip; // Prevents side scroll without creating a scroll container
 }
 
@@ -47,11 +44,4 @@
         padding-left: 1rem;
         padding-right: 1rem;
     }
-}
-
-.heroSection {
-    min-height: 80vh;
-    position: relative;
-    // Ensure it contains floats
-    display: flow-root;
 }
