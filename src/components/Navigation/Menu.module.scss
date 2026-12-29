@@ -14,11 +14,8 @@
     background: rgba($bg-dark-grey, 0.98); // Solid background
     border-right: 2px solid $acid-green;
     box-shadow: 10px 0 30px rgba(0, 0, 0, 0.8);
-    z-index: 9000; // High but maybe below Header (if Header is 10000)? Or user wants it "OUTWARDS" meaning top. Let's stick to High.
-    // User said "Just below the top bar". If Top Bar is fixed at top, this should have top: 80px?
-    // But lines 4-8 say top: 0; height: 100vh.
-    // If it needs to be "Just below top bar", we need padding-top or top offset.
-    // Let's assume standard behavior first, but fix the TEXTURE.
+    z-index: 9000; // Below the header (10010)
+    overflow-y: auto; // Short screens
 
     // Scanline texture overlay (RESTORED)
     &::before {
@@ -36,22 +33,13 @@
         pointer-events: none;
     }
 
-    // Smooth transition
-    transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-
-    // When closed, fully retract off-screen
-    transform: translateX(-100%);
-
-    &.open {
-        transform: translateX(0);
-    }
+    // Framer Motion owns `transform` here. Adding a CSS transition makes the two fight.
 }
 
 .menuList {
     list-style: none;
     margin: 0;
-    padding: 0;
-    padding-top: 120px; // Clear the fixed header (105px + buffer)
+    padding: 120px 30px 40px; // Top clears the fixed header (105px + buffer)
     display: flex;
     flex-direction: column;
     gap: 25px;
@@ -68,6 +56,12 @@
     cursor: pointer;
     transition: all 0.2s ease;
     display: block; // Hit area
+
+    // Reset for the Portfolio toggle, which is a <button>
+    background: none;
+    border: none;
+    padding: 0;
+    text-align: left;
 
     &:hover,
     &.active {

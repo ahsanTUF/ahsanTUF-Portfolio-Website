@@ -13,6 +13,9 @@ const NPC = () => {
     const animationFrameId = useRef(null);
 
     useEffect(() => {
+        // Hold the first frame for visitors who asked for less motion
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+
         // Preload images to prevent flickering
         const images = [];
         for (let i = 1; i <= FRAME_COUNT; i++) {
@@ -62,7 +65,7 @@ const NPC = () => {
                 <img
                     ref={imgRef}
                     src={`${BASE_PATH} (1).png`}
-                    alt="NPC Character"
+                    alt="Cartoon of ahsanTUF in sunglasses, leaning against the wall"
                     className={styles.npcSprite}
                 />
                 {/* Floor Shadow (Duplicated for Distortion) */}

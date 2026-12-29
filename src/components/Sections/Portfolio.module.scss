@@ -101,7 +101,7 @@
 // Mobile Override for Main Wrapper
 @media (max-width: 768px) {
     .mainHeader .mainTitle {
-        font-size: $portfolio-main-size-mobile;
+        font-size: min(#{$portfolio-main-size-mobile}, 10.5vw); // Fits the narrowest phones
         letter-spacing: 2px;
     }
 }

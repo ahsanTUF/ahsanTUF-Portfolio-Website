@@ -24,21 +24,20 @@ public/                 Copied to the deployed site as is
 
 **Pause Protocol.** Each toggle adds a `resizing` class to `<main>` for 450ms, which hides the glitch layers while the layout moves.
 
-**Glitch text.** `GlitchText` renders its text once and copies it into `data-text`. `::before` and `::after` draw the cyan and magenta copies and animate `clip-path`. Their offset is `--glitch-amount`, which `TextureOverlay` raises with mouse speed and scrolling.
+**Glitch text.** `GlitchText` renders its text once and copies it into `data-text`. `::before` and `::after` draw the cyan and magenta copies and animate `clip-path`. Their offset is `--glitch-amount`. `TextureOverlay` raises it in four steps with mouse speed and scrolling, and writes it only to headings on screen. Off-screen headings get a `glitch-idle` class that hides their ghost layers. Headings are collected once on load, so any added later need registering too.
 
-**NPC.** 18 PNG frames swapped at 12 fps in a `requestAnimationFrame` loop, plus a duplicate image as the floor shadow. Above 1024px it is a sticky right float with `shape-outside`; below that it is `position: fixed`.
+**NPC.** 18 PNG frames swapped at 12 fps in a `requestAnimationFrame` loop, plus a duplicate image as the floor shadow. It is `position: fixed` at the right edge. Above 1024px, `<main>` keeps `$npc-gutter` of space clear for it; below that it is smaller and sits behind the text. Position and size are the `$npc-*` settings.
 
 **Stacking.** Header 10010, menu 9000, NPC 50, light beam 40. The cursor sits on top at 999999.
 
 ## Known traps
 
-**`overflow-x: hidden` breaks sticky positioning.** It turns an element into a scroll container, so a sticky child sticks to that instead of the page. This is why the NPC scrolls away. `overflow-x: clip` prevents side scroll without this effect.
+**`overflow-x: hidden` breaks sticky positioning.** It turns an element into a scroll container, so a sticky child sticks to that instead of the page. Use `overflow-x: clip`, as `.appContainer` does.
 
-**A sticky float cannot make text ripple around it as you scroll.** The browser wraps text around a float's original layout position; sticky only moves where it is painted. Sections with `overflow: hidden` also refuse to wrap around outside floats at all. The two workable options are:
+**A sticky float cannot make text ripple around it as you scroll.** The browser wraps text around a float's original layout position; sticky only moves where it is painted. Sections with `overflow: hidden` also refuse to wrap around outside floats at all. That is why the NPC has a reserved gutter, which costs nothing per frame. The true liquid effect needs line widths recomputed in JavaScript while scrolling, so limit it to one short block if it is ever added.
 
-1. Reserve a gutter beside the NPC, at no per-frame cost. **Recommended.**
-2. Recompute line widths in JavaScript while scrolling. This gives the true liquid effect but costs layout work every frame, so limit it to one short block.
+**Framer Motion owns the menu's `transform`.** Adding a CSS `transition` on it makes the two fight, and the menu arrives late.
 
-**The menu is animated twice.** Framer Motion sets `transform` each frame while `Menu.module.scss` also has a CSS `transition` on `transform`. They fight, and the menu arrives late.
+**Two media queries must stay opposites.** `global.scss` hides the native cursor exactly where `CustomCursor.module.scss` shows the custom one. If they drift apart, some visitors get no cursor.
 
 Open problems are tracked in the [roadmap](ROADMAP.md).

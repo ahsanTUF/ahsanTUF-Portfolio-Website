@@ -5,12 +5,13 @@ const CustomCursor = () => {
     const cursorRef = useRef(null);
     const cursorInnerRef = useRef(null);
 
-    const [hidden, setHidden] = useState(false);
+    const [hidden, setHidden] = useState(true); // Until the first mouse move
     const [clicked, setClicked] = useState(false);
     const [hovered, setHovered] = useState(false);
 
     useEffect(() => {
         const onMouseMove = (e) => {
+            setHidden(false);
             if (cursorRef.current) {
                 // Direct 1:1 mapping
                 cursorRef.current.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
@@ -52,11 +53,6 @@ const CustomCursor = () => {
             document.removeEventListener('mouseover', onMouseOver);
         };
     }, []);
-
-    // Mobile check
-    if (typeof navigator !== 'undefined' && /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)) {
-        return null;
-    }
 
     return (
         <div

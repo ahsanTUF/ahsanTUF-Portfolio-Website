@@ -27,51 +27,25 @@ $beam-length: 150vh;
 
 // ==========================================
 
+// Pinned to the right edge on every section. Content stays clear of him through
+// $npc-gutter on .mainContent. The character fills only the middle of his square
+// image, so $npc-overhang pushes the empty side off-screen.
 .npcContainer {
-    // STICKY FLOAT STRATEGY (The "One Dynamic Hitbox")
-    // 1. Float Right: Puts it in the flow so text wraps.
-    // 2. Sticky: Keeps it pinned to the screen view.
-    // 3. Shape Outside: Defines the wrapping path.
-    float: right;
-    position: sticky;
-    top: 100px; // Match header height roughly to prevent cut-off
-    right: 0;
-
-    width: 400px; // Explicit width for the track
-    height: 85vh; // Height of the character
-
-    // The Magic Hitbox
-    shape-outside: polygon(40% 0%, // Head Top
-            100% 0%, // Right Top
-            100% 100%, // Right Bottom
-            20% 100%, // Feet
-            10% 80%, // Knees
-            30% 50%, // Hand/Hip
-            10% 30% // Shoulder/Elbow
-        );
-    shape-margin: 2rem; // "Breathing room" for the text
-
+    position: fixed;
+    right: -$npc-overhang;
+    bottom: 0;
+    width: $npc-height;
+    height: $npc-height;
     z-index: 50;
     pointer-events: none;
 
-    // Reset Flex to block for float behavior
-    display: block;
-
-    // Debug for Hitbox (Uncomment to see the repulsion field)
-    // background: rgba(255, 0, 0, 0.1); 
-
     @media (max-width: 1024px) {
-        // Mobile Override: Show but scale down and pin to bottom
-        display: block; // Un-hide
-        position: fixed;
-        float: none; // Disable flow wrapping
-        bottom: 0;
-        top: auto; // Reset top
-        right: -2rem; // Slight offset
-        height: 35vh; // Much smaller
-        width: auto;
-        z-index: 0; // Behind text to prevent blocking interaction
-        opacity: 0.8; // Blend it a bit
+        // Smaller, and behind the text
+        right: -2rem;
+        width: 35vh;
+        height: 35vh;
+        z-index: 0;
+        opacity: 0.8;
     }
 }
 
@@ -157,6 +131,7 @@ $beam-length: 150vh;
 .npcShadow {
     position: absolute;
     bottom: 0;
+    left: 0;
     height: 100%;
     width: auto;
     z-index: 2; // Bottom Layer

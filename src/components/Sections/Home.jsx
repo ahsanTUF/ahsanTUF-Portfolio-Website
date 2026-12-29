@@ -8,10 +8,10 @@ const Home = () => {
             <div className={styles.contentWrapper}>
 
                 {/* The Massive Header */}
-                <div className={styles.titleWrapper}>
-                    <GlitchText text="REASON" as="h1" className={styles.mainTitle} />
-                    <GlitchText text="TO EXIST" as="h1" className={styles.mainTitle} />
-                </div>
+                <h1 className={styles.titleWrapper}>
+                    <GlitchText text="REASON" className={styles.mainTitle} />{' '}
+                    <GlitchText text="TO EXIST" className={styles.mainTitle} />
+                </h1>
 
                 {/* The "Manifesto" Text */}
                 <div className={styles.manifesto}>

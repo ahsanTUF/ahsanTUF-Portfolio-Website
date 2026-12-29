@@ -35,7 +35,7 @@
         margin-bottom: $contact-header-margin-desktop;
 
         @media (max-width: 768px) {
-            font-size: $contact-header-size-mobile;
+            font-size: min(#{$contact-header-size-mobile}, 8vw); // Fits the narrowest phones
             margin-bottom: $contact-header-margin-mobile;
             text-shadow:
                 calc($text-3d-depth-mobile / 2) calc($text-3d-depth-mobile / 2) 0px $contact-shadow-color,
@@ -110,6 +110,14 @@
         resize: vertical;
         min-height: 150px;
     }
+}
+
+.formStatus {
+    margin-top: 20px;
+    min-height: 1.6em; // No jump when the message appears
+    font-family: $font-code;
+    font-size: 1.2rem;
+    color: $volcanic-orange;
 }
 
 .submitBtn {

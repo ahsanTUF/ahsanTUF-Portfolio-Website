@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { MotionConfig } from 'framer-motion';
 import Header from './components/Header/Header';
 import Menu from './components/Navigation/Menu';
 import Home from './components/Sections/Home';
@@ -15,13 +16,29 @@ function App() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isResizing, setIsResizing] = useState(false);
 
-  const toggleMenu = () => {
-    setIsMenuOpen(!isMenuOpen);
+  const resizeTimer = useRef(null);
+
+  // Pause Protocol: mark the layout as resizing while the menu moves.
+  const startResize = useCallback(() => {
+    clearTimeout(resizeTimer.current);
     setIsResizing(true);
-    setTimeout(() => setIsResizing(false), 450);
+    resizeTimer.current = setTimeout(() => setIsResizing(false), 450);
+  }, []);
+
+  const toggleMenu = () => {
+    setIsMenuOpen((open) => !open);
+    startResize();
   };
 
+  const closeMenu = useCallback(() => {
+    setIsMenuOpen(false);
+    startResize();
+  }, [startResize]);
+
+  useEffect(() => () => clearTimeout(resizeTimer.current), []);
+
   return (
+    <MotionConfig reducedMotion="user">
     <div className={styles.appContainer}>
       <TextureOverlay />
       <LiquidFilters />
@@ -29,20 +46,21 @@ function App() {
 
 
       <Header toggleMenu={toggleMenu} isMenuOpen={isMenuOpen} />
-      <Menu isOpen={isMenuOpen} />
+      <Menu isOpen={isMenuOpen} onClose={closeMenu} />
 
       <main className={`
         ${styles.mainContent} 
         ${isMenuOpen ? styles.contentShift : ''} 
         ${isResizing ? 'resizing' : ''}
       `}>
-        <NPC /> {/* Moved INSIDE to allow float/shape-outside text wrapping */}
+        <NPC />
         <Home />
         <Portfolio />
         <About />
         <Contact />
       </main>
     </div>
+    </MotionConfig>
   );
 }
 

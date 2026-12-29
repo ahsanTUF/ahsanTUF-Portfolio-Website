@@ -11,12 +11,12 @@ const Portfolio = () => {
 
             {/* MAIN HEADER */}
             <div className={styles.mainHeader}>
-                <GlitchText text="PORTFOLIO" as="h1" className={styles.mainTitle} />
+                <GlitchText text="PORTFOLIO" as="h2" className={styles.mainTitle} />
             </div>
 
             {/* 3D ART SECTION */}
             <div id="3d" className={styles.category}>
-                <GlitchText text="3D ART" as="h2" className={styles.categoryTitle} />
+                <GlitchText text="3D ART" as="h3" className={styles.categoryTitle} />
                 <div className={styles.grid}>
                     <div className={styles.card}>[FILE_CORRUPTED]</div>
                     <div className={styles.card}>CYBER_SKULL.obj</div>
@@ -26,7 +26,7 @@ const Portfolio = () => {
 
             {/* VFX // MOTION */}
             <div id="vfx" className={styles.category}>
-                <GlitchText text="VFX // MOTION" as="h2" className={styles.categoryTitle} />
+                <GlitchText text="VFX // MOTION" as="h3" className={styles.categoryTitle} />
                 <div className={styles.grid}>
                     <div className={styles.card}>NEON_RAIN.mp4</div>
                     <div className={styles.card}>GLITCH_INTRO.mov</div>
@@ -35,7 +35,7 @@ const Portfolio = () => {
 
             {/* SOUND DESIGN */}
             <div id="sound" className={styles.category}>
-                <GlitchText text="SOUND DESIGN" as="h2" className={styles.categoryTitle} />
+                <GlitchText text="SOUND DESIGN" as="h3" className={styles.categoryTitle} />
                 <div className={styles.grid}>
                     <div className={styles.card}>BASS_DROP_01.wav</div>
                     <div className={styles.card}>AMBIENCE_CYBER.mp3</div>
@@ -44,7 +44,7 @@ const Portfolio = () => {
 
             {/* GAME DEV */}
             <div id="games" className={styles.category}>
-                <GlitchText text="GAME DEV" as="h2" className={styles.categoryTitle} />
+                <GlitchText text="GAME DEV" as="h3" className={styles.categoryTitle} />
                 <div className={styles.grid}>
                     <div className={styles.card}>PROJECT_TITAN.exe</div>
                     <div className={styles.card}>UNITY_PROTO_04</div>

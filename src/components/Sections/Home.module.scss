@@ -15,7 +15,7 @@
     z-index: 10;
 
     // Ensure content gets centered vertically if needed, usage of padding-top is preferred
-    padding-top: 15vh;
+    padding-top: max(15vh, #{$header-height + 35px}); // Never slide under the header
 }
 
 @media (max-width: 1024px) {
@@ -25,7 +25,7 @@
         flex-direction: column;
         justify-content: center;
         align-items: flex-start;
-        padding-top: 100px;
+        padding-top: $header-height + 35px;
     }
 }
 
@@ -62,7 +62,6 @@
 .titleWrapper {
     margin-bottom: 30px; // Condense vertical space
     position: relative;
-    white-space: nowrap; // Force single line behavior container-side
 
     // UNIFIED LIQUID DISTORTION
     // Applying to the wrapper ensures the whole block melts together
@@ -88,12 +87,12 @@
             text-shadow: $text-3d-depth-mobile $text-3d-depth-mobile 0px $hero-shadow-color-1;
         }
 
-        line-height: 0.8;
+        line-height: 1;
         text-transform: uppercase;
         display: inline-block; // Single Line
         letter-spacing: 3px;
         margin: 0;
-        margin-right: 30px; // Space between REASON and TO EXIST
+        margin-right: 20px; // Space between REASON and TO EXIST
         padding: 0;
 
         // Remove 3D Text Shadow for "That's Font" as requested (it has built-in 3D)

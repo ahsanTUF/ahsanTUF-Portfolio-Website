@@ -62,7 +62,8 @@
     }
 }
 
-@media (max-width: 768px) {
+// Must stay the exact opposite of the query that hides the native cursor in global.scss
+@media not all and (hover: hover) and (pointer: fine) and (min-width: 769px) {
     .cursor {
         display: none !important;
     }

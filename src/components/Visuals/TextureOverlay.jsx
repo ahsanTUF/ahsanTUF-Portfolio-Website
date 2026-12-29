@@ -1,64 +1,60 @@
 import React, { useEffect } from 'react';
 import styles from './TextureOverlay.module.scss';
 
+const GLITCH_STEPS = [3, 6, 10, 15]; // Ghost offset in px, from calm to violent
+const DECAY_MS = 90; // Time spent on each step while calming down
+
 const TextureOverlay = () => {
     useEffect(() => {
-        let lastX = 0;
-        let lastY = 0;
-        let lastTime = 0;
-        let skew = 3; // Default skew/glitch amount
-        let requestRef;
-        let timeout;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
 
-        // Smoothly interpolate back to base value
-        const lerp = (start, end, factor) => start + (end - start) * factor;
+        // Movement makes headings glitch harder. The strength moves in steps and is written
+        // only to headings on screen, and only when the step changes. Writing it to <body>
+        // every frame restyles the whole page.
+        const visible = new Set();
+        let step = 0;
+        let decayTimer;
+        let last = null;
 
-        const loop = () => {
-            // Constantly decay the skew back to 3px
-            if (skew > 3.1) {
-                skew = lerp(skew, 3, 0.1);
-                document.body.style.setProperty('--glitch-amount', `${skew}px`);
-                requestRef = requestAnimationFrame(loop);
-            } else if (skew !== 3) {
-                skew = 3;
-                document.body.style.setProperty('--glitch-amount', `3px`);
+        const apply = () => visible.forEach((el) => el.style.setProperty('--glitch-amount', `${GLITCH_STEPS[step]}px`));
+
+        const decay = () => {
+            step -= 1;
+            apply();
+            if (step > 0) decayTimer = setTimeout(decay, DECAY_MS);
+        };
+
+        const raiseTo = (next) => {
+            if (next === 0 || next < step) return;
+            if (next > step) {
+                step = next;
+                apply();
             }
+            clearTimeout(decayTimer);
+            decayTimer = setTimeout(decay, DECAY_MS);
         };
 
         const handleMotion = (e) => {
-            const now = Date.now();
-
-            if (lastTime > 0) {
-                const dt = now - lastTime;
-                if (dt > 0) { // Avoid division by zero
-                    const dx = e.clientX - lastX;
-                    const dy = e.clientY - lastY;
-                    const velocity = Math.sqrt(dx * dx + dy * dy) / dt;
-
-                    // Target skew based on velocity
-                    const targetSkew = Math.min(Math.max(3, velocity * 15), 15); // Min 3, Max 15
-
-                    if (targetSkew > skew) {
-                        skew = targetSkew;
-                        document.body.style.setProperty('--glitch-amount', `${skew}px`);
-                        // Restart loop if it stopped
-                        cancelAnimationFrame(requestRef);
-                        requestRef = requestAnimationFrame(loop);
-                    }
-                }
+            const now = performance.now();
+            if (last && now > last.time) {
+                const speed = Math.hypot(e.clientX - last.x, e.clientY - last.y) / (now - last.time);
+                raiseTo(speed > 0.8 ? 3 : speed > 0.5 ? 2 : speed > 0.3 ? 1 : 0);
             }
-
-            lastX = e.clientX;
-            lastY = e.clientY;
-            lastTime = now;
+            last = { x: e.clientX, y: e.clientY, time: now };
         };
 
-        const handleScroll = () => {
-            skew = 10; // Jump to high skew on scroll
-            document.body.style.setProperty('--glitch-amount', `${skew}px`);
-            cancelAnimationFrame(requestRef);
-            requestRef = requestAnimationFrame(loop);
-        };
+        const handleScroll = () => raiseTo(2);
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(({ target, isIntersecting }) => {
+                target.classList.toggle('glitch-idle', !isIntersecting);
+                if (isIntersecting) visible.add(target);
+                else visible.delete(target);
+            });
+            apply();
+        });
+        const headings = document.querySelectorAll('.glitch-text');
+        headings.forEach((el) => observer.observe(el));
 
         window.addEventListener('mousemove', handleMotion, { passive: true });
         window.addEventListener('scroll', handleScroll, { passive: true });
@@ -66,7 +62,9 @@ const TextureOverlay = () => {
         return () => {
             window.removeEventListener('mousemove', handleMotion);
             window.removeEventListener('scroll', handleScroll);
-            cancelAnimationFrame(requestRef);
+            clearTimeout(decayTimer);
+            observer.disconnect();
+            headings.forEach((el) => el.classList.remove('glitch-idle'));
         };
     }, []);
 

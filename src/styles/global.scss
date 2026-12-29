@@ -38,18 +38,21 @@
     box-sizing: border-box;
     margin: 0;
     padding: 0;
-    cursor: none !important; // Custom cursor active
 }
 
-// FORCE HIDE CURSOR ON INTERACTABLES
-a,
-button,
-[role="button"],
-input,
-label,
-select,
-textarea {
-    cursor: none !important;
+// Hide the native cursor only where CustomCursor is shown
+@media (hover: hover) and (pointer: fine) and (min-width: 769px) {
+
+    *,
+    *::before,
+    *::after {
+        cursor: none !important;
+    }
+}
+
+:focus-visible {
+    outline: 3px solid $acid-green;
+    outline-offset: 4px;
 }
 
 
@@ -116,6 +119,12 @@ body {
     .resizing &::after {
         display: none !important; // 0 renders
         animation: none !important; // 0 calculations
+    }
+
+    // Off-screen headings don't animate (class set by TextureOverlay)
+    &.glitch-idle::before,
+    &.glitch-idle::after {
+        display: none;
     }
 
     // Layer 1: The Cyan/Green Shift
@@ -200,4 +209,31 @@ body {
 
 .gooey-filter {
     filter: url(#gooey);
+}
+
+// ==========================================
+//   REDUCED MOTION
+// ==========================================
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    // Without its animation the ghost text would sit still on top of itself
+    .glitch-text::before,
+    .glitch-text::after {
+        display: none;
+    }
+
+    .liquid-melt-hover,
+    .liquid-melt-hover:hover {
+        filter: none;
+    }
 }

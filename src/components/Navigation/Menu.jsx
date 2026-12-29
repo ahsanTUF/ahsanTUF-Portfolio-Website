@@ -2,8 +2,20 @@ import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import styles from './Menu.module.scss';
 
-const Menu = ({ isOpen }) => {
+const Menu = ({ isOpen, onClose }) => {
     const [isPortfolioOpen, setIsPortfolioOpen] = React.useState(false);
+
+    React.useEffect(() => {
+        if (!isOpen) return undefined;
+        const onKeyDown = (e) => e.key === 'Escape' && onClose();
+        document.addEventListener('keydown', onKeyDown);
+        return () => document.removeEventListener('keydown', onKeyDown);
+    }, [isOpen, onClose]);
+
+    // On small screens the menu covers the page, so get out of the way after navigating.
+    const handleClick = (e) => {
+        if (e.target.closest('a') && window.matchMedia('(max-width: 768px)').matches) onClose();
+    };
 
     const sidebarVariants = {
         closed: {
@@ -35,6 +47,8 @@ const Menu = ({ isOpen }) => {
                     animate="open"
                     exit="closed"
                     variants={sidebarVariants}
+                    aria-label="Main"
+                    onClick={handleClick}
                 >
                     <ul className={styles.menuList}>
                         <motion.li className={styles.menuItem} variants={itemVariants}>
@@ -43,12 +57,14 @@ const Menu = ({ isOpen }) => {
 
                         {/* Portfolio Dropdown */}
                         <motion.li className={styles.menuItem} variants={itemVariants}>
-                            <div
+                            <button
+                                type="button"
                                 className={styles.link}
-                                onClick={() => setIsPortfolioOpen(!isPortfolioOpen)}
+                                aria-expanded={isPortfolioOpen}
+                                onClick={() => setIsPortfolioOpen((open) => !open)}
                             >
                                 PORTFOLIO {isPortfolioOpen ? '[-]' : '[+]'}
-                            </div>
+                            </button>
 
                             <AnimatePresence>
                                 {isPortfolioOpen && (

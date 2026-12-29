@@ -1,7 +1,5 @@
-import React, { useState } from 'react';
-import { motion } from 'framer-motion';
+import React from 'react';
 import styles from './Header.module.scss';
-import { FaBars } from 'react-icons/fa'; // Fallback icon, but we'll build custom
 
 const Header = ({ toggleMenu, isMenuOpen }) => {
     return (
@@ -10,23 +8,19 @@ const Header = ({ toggleMenu, isMenuOpen }) => {
             <button
                 className={styles.hamburger}
                 onClick={toggleMenu}
-                aria-label="Toggle Menu"
+                aria-label="Menu"
+                aria-expanded={isMenuOpen}
             >
-                <motion.div
-                    animate={isMenuOpen ? "open" : "closed"}
-                    className={styles.hamburgerLines}
-                >
-                    {/* Custom SVG or Div lines for the cool animation later */}
+                <div className={styles.hamburgerLines}>
                     <div className={styles.line} />
                     <div className={styles.line} />
                     <div className={styles.line} />
-                </motion.div>
+                </div>
             </button>
 
             {/* 2. Logo */}
             <div className={styles.logoContainer}>
-                <h1 className={styles.logo}>ahsanTUF</h1>
-                <div className={styles.logoSplatter}></div> {/* For graffiti effect */}
+                <div className={styles.logo}>ahsanTUF</div>
             </div>
 
             {/* 3. CRT Ticker */}

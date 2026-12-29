@@ -71,7 +71,9 @@ $mobile-ticker-size: 0.6rem; // Ticker text size
 // ==========================================
 
 // NPC Positioning
-$npc-right-pos: -10rem; // Controls NPC horizontal position
+$npc-height: 85vh; // Size of the NPC image on desktop (it is square)
+$npc-overhang: 24vh; // Empty image space pushed past the right edge (higher = further right)
+$npc-gutter: 36vh; // Space kept clear of content beside the NPC
 
 // ==========================================
 //   PORTFOLIO CONFIGURATION (TWEAK HERE)
@@ -226,7 +228,7 @@ $cursor-click-scale: 0.8;
 @mixin liquid-melt-hover {
     transition: filter 0.3s ease;
 
-    @media (min-width: 768px) {
+    @media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
         &:hover {
             filter: url(#liquid-melt);
         }

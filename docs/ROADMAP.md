@@ -1,17 +1,17 @@
 # Roadmap
 
-Audited 29 December 2026 at commit `4f71675`, which is also the version live on Vercel.
+First audited on 29 December 2026. Phase 1 was completed the same day.
 
 ## Where it stands
 
 | Area | State |
 | :-- | :-- |
-| Shell, header, ticker, menu | Working, with bugs below |
-| Home | Real copy; NPC cropped on desktop |
+| Shell, header, ticker, menu | Working |
+| Home | Real copy, NPC in place |
 | Portfolio | Layout only: 9 placeholder cards, nothing opens |
 | About | Placeholder image, stats and skills |
-| Contact | Form sends nothing; 4 social links go nowhere |
-| Mobile | Usable, with clipping and menu bugs |
+| Contact | Form is not connected and says so; only GitHub is linked |
+| Mobile | Usable; NPC shows on Home only |
 
 ## Baseline measurements
 
@@ -20,25 +20,21 @@ Headless Edge on an RTX 3070 laptop. Treat them as a comparison point, not a rea
 | Measure | Now | After the change |
 | :-- | :-- | :-- |
 | First load, uncached | 3.8 MB, 60 requests | |
-| Scrolling at 4x CPU slowdown | about 31 fps | 60 fps without the body-level glitch variable |
+| Scrolling at 4x CPU slowdown | 60 fps (was about 31) | Done |
 | JavaScript, gzipped | 105 KB | 66 KB without Framer Motion |
 | Background texture | 1,400 KB | about 193 KB as WebP |
 | NPC frames | 631 KB, 18 files | about 56 KB: 5 unique files, as lossless WebP |
 
-## Phase 1: Fix what is broken
+## Phase 1: Fix what is broken (done)
 
-- [ ] NPC scrolls away: use `overflow-x: clip` on `.appContainer`
-- [ ] NPC cropped at the right edge: its image is 765px wide in a 400px box
-- [ ] Scroll cost: stop writing `--glitch-amount` to `<body>` each frame
-- [ ] Menu animated by both CSS and Framer Motion
-- [ ] Menu stays open over the page after tapping a link on mobile
-- [ ] Contact heading clipped on phones; Home heading touches the header around 900px
-- [ ] Contact form reloads the page and loses the message
-- [ ] No reduced-motion support; native cursor hidden even where no custom cursor shows
-- [ ] Portfolio menu toggle is a `<div>`, so it can't be reached by keyboard
-- [ ] Form fields lack names and linked labels; page has four `<h1>` elements
-- [ ] 5 lint errors
-- [ ] `npm audit`: 19 advisories, mostly in build tools
+- [x] NPC pinned to the right edge on every section, no longer cropped
+- [x] Scroll cost: glitch strength goes only to visible headings, in steps
+- [x] Menu animated by one system, closes after a tap on mobile and with Escape
+- [x] Headings no longer clip on phones or touch the header
+- [x] Contact form keeps the message and says it is not connected
+- [x] Reduced-motion support; native cursor hidden only where the custom one shows
+- [x] Keyboard-accessible menu, linked form labels, one `<h1>`
+- [x] Lint clean; `npm audit` reports no known vulnerabilities
 
 ## Phase 2: Optimize and clean up
 
@@ -58,7 +54,7 @@ Headless Edge on an RTX 3070 laptop. Treat them as a comparison point, not a rea
 - [ ] Move projects into one data file
 - [ ] Real pieces with thumbnails, video, audio and playable or downloadable games
 - [ ] Project detail view
-- [ ] Working contact form with spam protection, real social links
+- [ ] Contact form service with spam protection; remaining social links (`SOCIAL_LINKS` in `Contact.jsx`)
 - [ ] Real About image, stats and tools
 
 ## Phase 4: The insane part
@@ -73,7 +69,3 @@ Each item ships alone and must meet the [performance budget](../CONTRIBUTING.md#
 - [ ] Spray-paint reveal for section headings
 - [ ] Sound toggle, off by default, using original audio
 - [ ] Optional WebGL layer, loaded late and only on capable devices
-
-## Open decisions
-
-- NPC: reserved gutter, or liquid text in one block? See [Architecture](ARCHITECTURE.md#known-traps).
